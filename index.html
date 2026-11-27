@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Pay ₹500 — Fin Tech Support Ltd.</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Bar */
+    .top-bar {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .merchant {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .ref {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Amount Hero */
+    .amount-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .amount-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .amount-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .amount-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .items-list {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .item-price {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .gst-line {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* QR Section */
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame canvas,
+    .qr-frame img {
+      display: block;
+    }
+
+    .upi-mask {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 14px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-outline:active {
+      transform: scale(0.98);
+      background: var(--surface);
+    }
+
+    /* UTR Confirmation */
+    .confirm-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .confirm-card label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .utr-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .utr-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      outline: none;
+    }
+
+    .utr-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-confirm {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn-confirm:active {
+      transform: scale(0.97);
+    }
+
+    .helper-text {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Sticky Bottom Pay Bar (Thumb Zone) */
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 448px;
+      margin: 0 auto;
+    }
+
+    .btn-pay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-pay:active {
+      transform: scale(0.98);
+    }
+
+    /* Subtle desktop polish */
+    @media (min-width: 520px) {
+      body {
+        background: #f1f5f9;
+      }
+      .app-shell {
+        background: var(--bg);
+        box-shadow: 0 0 40px rgba(15, 23, 42, 0.06);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="top-bar">
+      <div>
+        <div class="merchant">Fin Tech Support Ltd.</div>
+        <div class="ref">Ref: #ORD_PDF1205</div>
+      </div>
+      <span class="pill">UPI Checkout</span>
+    </header>
+
+    <main class="content">
+      <!-- Amount & Items -->
+      <section class="amount-card">
+        <div class="amount-top">
+          <span class="amount-label">Total Payable</span>
+          <span class="amount-value">₹500.00</span>
+        </div>
+
+        <div class="items-list">
+          <div class="item">
+            <span>Website Design and Temporary Hosting</span>
+            <span class="item-price">₹300</span>
+          </div>
+          <div class="item">
+            <span>PDF Edit with Static QR Code</span>
+            <span class="item-price">₹200</span>
+          </div>
+        </div>
+
+        <div class="gst-line">
+          <span>Incl. 18% GST (₹76.27)</span>
+          <span>Taxable: ₹423.73</span>
+        </div>
+      </section>
+
+      <!-- QR Code -->
+      <section class="qr-section">
+        <div class="section-label">Scan with Any UPI App</div>
+        <div class="qr-frame">
+          <div id="qrcode"></div>
+        </div>
+        <div class="upi-mask" id="maskedUpiDisplay"></div>
+        <button id="downloadQrBtn" class="btn-outline" type="button">
+          Save QR to Gallery
+        </button>
+      </section>
+
+      <!-- UTR Confirmation -->
+      <section class="confirm-card">
+        <label for="utrInput">Already paid? Share 12-digit UTR to confirm</label>
+        <div class="utr-row">
+          <input
+            type="text"
+            id="utrInput"
+            class="utr-input"
+            placeholder="Enter UTR / Ref No."
+            maxlength="20"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <button id="confirmBtn" class="btn-confirm" type="button">Send</button>
+        </div>
+        <p class="helper-text">Works with GPay, PhonePe, Paytm, BHIM &amp; all UPI apps.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sticky Thumb-Zone Pay Button -->
+  <div class="sticky-footer">
+    <div class="sticky-inner">
+      <a id="upiPayBtn" class="btn-pay" href="#">Pay ₹500.00 via UPI App</a>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your WhatsApp number (with country code, no +)
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    const PAYEE_NAME = "Fin Tech Support Ltd.";
+    const AMOUNT = "500.00";
+    const DISPLAY_REF = "#ORD_PDF1205";
+    const UPI_NOTE = "ORD_PDF1205";
+
+    const vpaParts = ["BHARATPE", "2L0U0P9U", "3U75646", "@unitype"];
+    const upiId = vpaParts.join("");
+
+    document.getElementById("maskedUpiDisplay").textContent =
+      "BHARATPE••••••••5646@unitype";
+
+    const upiUri =
+      `upi://pay?pa=${encodeURIComponent(upiId)}` +
+      `&pn=${encodeURIComponent(PAYEE_NAME)}` +
+      `&am=${AMOUNT}` +
+      `&cu=INR` +
+      `&tn=${encodeURIComponent(UPI_NOTE)}`;
+
+    document.getElementById("upiPayBtn").setAttribute("href", upiUri);
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: upiUri,
+      width: 184,
+      height: 184,
+      colorDark: "#0f172a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
+      const qrCanvas = document.querySelector("#qrcode canvas");
+      if (!qrCanvas) return;
+
+      const pad = 24;
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = qrCanvas.width + pad * 2;
+      exportCanvas.height = qrCanvas.height + pad * 2;
+
+      const ctx = exportCanvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      ctx.drawImage(qrCanvas, pad, pad);
+
+      const link = document.createElement("a");
+      link.download = "FinTechSupport_ORD_PDF1205_QR.png";
+      link.href = exportCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 6) {
+        alert("Please enter a valid UTR / Transaction Reference Number.");
+        return;
+      }
+
+      const msg =
+        `Payment Confirmation\n` +
+        `Order Ref: ${DISPLAY_REF}\n` +
+        `Amount: ₹${AMOUNT}\n` +
+        `UTR / Ref No: ${utr}`;
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+        "_blank"
+      );
+    });
+  </script>
+
+</body>
+  </html>
+    
