@@ -13,7 +13,7 @@
   <main class="page-wrapper">
     <div class="container">
 
-      <!-- 1. Brand Header (Tap 3 times to open Admin Gate) -->
+      <!-- Brand Header (Tap 3 times to open Admin Gate) -->
       <header class="brand-header" id="adminTrigger" aria-label="Fin Tech Support">
         <img
           src="logo.png"
@@ -27,159 +27,170 @@
         </span>
       </header>
 
-      <!-- 2. Inline Admin Settings Panel (Hidden until passcode verified) -->
-      <section class="admin-panel hidden" id="adminPanel" aria-label="Invoice Settings">
-        <div class="admin-panel-top">
+      <!-- =====================================================
+           SECTION 1: SETTINGS / ADMIN FORM (Active when unlocked)
+           ===================================================== -->
+      <section class="admin-section hidden" id="adminSection" aria-label="Invoice Settings">
+        <div class="admin-section-top">
           <div>
             <span class="admin-tag">Admin Panel</span>
-            <h2 class="admin-title">Hello, Keshu Ji !</h2>
+            <h1 class="admin-title">Hello, Keshu Ji !</h1>
           </div>
-          <button type="button" class="btn-lock" id="lockAdminBtn">Lock</button>
+          <button type="button" class="btn-lock" id="lockAdminBtn">Back to Checkout</button>
         </div>
 
-        <div class="admin-grid">
-          <div class="field">
-            <label for="cfgOrderId">Invoice / Order ID</label>
-            <input type="text" id="cfgOrderId" placeholder="#ORD_PDF1205" />
-          </div>
-          <div class="field">
-            <label for="cfgDate">Invoice Date</label>
-            <input type="text" id="cfgDate" placeholder="28 Nov 2026" />
+        <form id="adminForm" class="admin-form" novalidate>
+          <div class="admin-grid">
+            <div class="field">
+              <label for="cfgOrderId">Invoice / Order ID</label>
+              <input type="text" id="cfgOrderId" placeholder="#ORD_PDF1205" />
+            </div>
+            <div class="field">
+              <label for="cfgDate">Invoice Date</label>
+              <input type="text" id="cfgDate" />
+            </div>
+
+            <div class="field full">
+              <label for="cfgItem1">Item 1 Description</label>
+              <input type="text" id="cfgItem1" />
+            </div>
+            <div class="field full">
+              <label for="cfgItem2">Item 2 Description</label>
+              <input type="text" id="cfgItem2" />
+            </div>
+
+            <div class="field">
+              <label for="cfgAmount">Target Amount (₹)</label>
+              <input type="number" id="cfgAmount" min="1" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="cfgDiscountType">Discount</label>
+              <select id="cfgDiscountType">
+                <option value="none">None</option>
+                <option value="flat">Flat (₹)</option>
+                <option value="percent">Percent (%)</option>
+              </select>
+            </div>
+
+            <div class="field full hidden" id="discountValueWrap">
+              <label for="cfgDiscountValue">Discount Value</label>
+              <input type="number" id="cfgDiscountValue" min="0" step="0.01" value="0" />
+            </div>
           </div>
 
-          <div class="field full">
-            <label for="cfgItem1">Item 1 Description</label>
-            <input type="text" id="cfgItem1" />
+          <div class="admin-actions">
+            <button type="submit" class="btn-primary-sm" id="applySettingsBtn">Apply &amp; View Checkout</button>
+            <button type="button" class="btn-outline-sm" id="copyShareLinkBtn">Copy Shareable Link</button>
           </div>
-          <div class="field full">
-            <label for="cfgItem2">Item 2 Description</label>
-            <input type="text" id="cfgItem2" />
-          </div>
-
-          <div class="field">
-            <label for="cfgAmount">Target Amount (₹)</label>
-            <input type="number" id="cfgAmount" min="1" step="0.01" />
-          </div>
-          <div class="field">
-            <label for="cfgDiscountType">Discount</label>
-            <select id="cfgDiscountType">
-              <option value="none">None</option>
-              <option value="flat">Flat (₹)</option>
-              <option value="percent">Percent (%)</option>
-            </select>
-          </div>
-
-          <div class="field full hidden" id="discountValueWrap">
-            <label for="cfgDiscountValue">Discount Value</label>
-            <input type="number" id="cfgDiscountValue" min="0" step="0.01" value="0" />
-          </div>
-        </div>
-
-        <div class="admin-actions">
-          <button type="button" class="btn-primary-sm" id="applySettingsBtn">Apply Changes</button>
-          <button type="button" class="btn-outline-sm" id="copyShareLinkBtn">Copy Shareable Link</button>
-        </div>
+        </form>
       </section>
 
-      <!-- 3. Invoice Metadata Strip -->
-      <section class="meta-row">
-        <div class="meta-col">
-          <span class="meta-label">DATE</span>
-          <span class="meta-value" id="displayDate">28 Nov 2026</span>
-        </div>
-        <div class="meta-col right">
-          <span class="meta-label">ORDER ID</span>
-          <span class="meta-value" id="displayOrderId">#ORD_PDF1205</span>
-        </div>
-      </section>
+      <!-- =====================================================
+           SECTION 2: CHECKOUT VIEW (Active by default)
+           ===================================================== -->
+      <section class="checkout-section" id="checkoutSection" aria-label="Checkout">
 
-      <!-- 4. Order Items -->
-      <section class="items-section">
-        <h1 class="section-title">Order Items</h1>
-
-        <div class="item-row">
-          <span class="item-name" id="displayItem1Name">Website Design &amp; Temporary Hosting</span>
-          <span class="item-price" id="displayItem1Price">₹254.24</span>
-        </div>
-
-        <div class="item-row">
-          <span class="item-name" id="displayItem2Name">PDF Edit with Static QR Code</span>
-          <span class="item-price" id="displayItem2Price">₹169.49</span>
-        </div>
-      </section>
-
-      <!-- 5. Tax & Total Summary Box -->
-      <section class="summary-card">
-        <div class="summary-row hidden" id="subtotalRow">
-          <span class="summary-label">Subtotal</span>
-          <span class="summary-value" id="displaySubtotal">₹500.00</span>
-        </div>
-        <div class="summary-row hidden" id="discountRow">
-          <span class="summary-label" id="displayDiscountLabel">Discount</span>
-          <span class="summary-value" id="displayDiscount">-₹0.00</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-label">Taxable Value</span>
-          <span class="summary-value" id="displayTaxable">₹423.73</span>
-        </div>
-        <div class="summary-row">
-          <span class="summary-label">GST (18%)</span>
-          <span class="summary-value" id="displayGst">₹76.27</span>
-        </div>
-
-        <div class="summary-divider"></div>
-
-        <div class="summary-row total-row">
-          <span class="total-label">Total Payable</span>
-          <span class="total-value" id="displayTotal">₹500.00</span>
-        </div>
-      </section>
-
-      <!-- 6. Grouped BharatPe QR & Merchant Block -->
-      <section class="payment-section">
-        <div class="bharatpe-wrap">
-          <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'" />
-        </div>
-
-        <div class="qr-card">
-          <div id="qrcode" class="qr-box"></div>
-          <div class="qr-center-badge">
-            <img src="astronaut.png" alt="" onerror="this.parentElement.style.display='none'" />
+        <!-- Invoice Metadata Strip -->
+        <div class="meta-row">
+          <div class="meta-col">
+            <span class="meta-label">DATE</span>
+            <span class="meta-value" id="displayDate"></span>
+          </div>
+          <div class="meta-col right">
+            <span class="meta-label">ORDER ID</span>
+            <span class="meta-value" id="displayOrderId">#ORD_PDF1205</span>
           </div>
         </div>
 
-        <div class="merchant-block">
-          <div class="merchant-title-row">
-            <span class="merchant-name">M/s Fin Tech Support LLP.</span>
-            <span class="verified-icon" aria-label="Verified Merchant">
-              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-            </span>
+        <!-- Items -->
+        <div class="items-section">
+          <h1 class="section-title">Items</h1>
+
+          <div class="item-row">
+            <span class="item-name" id="displayItem1Name">Website Design &amp; Temporary Hosting</span>
+            <span class="item-price" id="displayItem1Price">₹254.24</span>
           </div>
-          <p class="upi-handle">BHARATPE••••••••5646@unitype</p>
+
+          <div class="item-row">
+            <span class="item-name" id="displayItem2Name">PDF Edit with Static QR Code</span>
+            <span class="item-price" id="displayItem2Price">₹169.49</span>
+          </div>
         </div>
 
-        <div class="network-badges">
-          <img src="unity-bank.png" alt="Unity Small Finance Bank" class="badge-img" onerror="this.style.display='none'" />
-          <img src="upi.png" alt="UPI" class="badge-img" onerror="this.style.display='none'" />
+        <!-- Tax & Total Summary Box -->
+        <div class="summary-card">
+          <div class="summary-row hidden" id="subtotalRow">
+            <span class="summary-label">Subtotal</span>
+            <span class="summary-value" id="displaySubtotal">₹500.00</span>
+          </div>
+          <div class="summary-row hidden" id="discountRow">
+            <span class="summary-label" id="displayDiscountLabel">Discount</span>
+            <span class="summary-value" id="displayDiscount">-₹0.00</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Taxable Value</span>
+            <span class="summary-value" id="displayTaxable">₹423.73</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">GST (18%)</span>
+            <span class="summary-value" id="displayGst">₹76.27</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total-row">
+            <span class="total-label">Total Payable</span>
+            <span class="total-value" id="displayTotal">₹500.00</span>
+          </div>
         </div>
 
-        <!-- 7. Pay Action Button & Security Line -->
-        <a href="#" id="payUpiBtn" class="btn-pay">Pay ₹500.00 via UPI &rarr;</a>
+        <!-- Grouped BharatPe QR & Merchant Block -->
+        <div class="payment-section">
+          <div class="bharatpe-wrap">
+            <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'" />
+          </div>
 
-        <div class="secured-line">
-          <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-          </svg>
-          <span>Secured by UPI</span>
+          <div class="qr-card">
+            <div id="qrcode" class="qr-box"></div>
+            <div class="qr-center-badge">
+              <img src="astronaut.png" alt="" onerror="this.parentElement.style.display='none'" />
+            </div>
+          </div>
+
+          <div class="merchant-block">
+            <div class="merchant-title-row">
+              <span class="merchant-name">M/s Fin Tech Support LLP.</span>
+              <span class="verified-icon" aria-label="Verified Merchant">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+              </span>
+            </div>
+            <p class="upi-handle">BHARATPE••••••••5646@unitype</p>
+          </div>
+
+          <div class="network-badges">
+            <img src="unity-bank.png" alt="Unity Small Finance Bank" class="badge-img" onerror="this.style.display='none'" />
+            <img src="upi.png" alt="UPI" class="badge-img" onerror="this.style.display='none'" />
+          </div>
+
+          <!-- Pay Action Button & Security Line -->
+          <a href="#" id="payUpiBtn" class="btn-pay">Pay ₹500.00 via UPI &rarr;</a>
+
+          <div class="secured-line">
+            <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+            </svg>
+            <span>Secured by UPI</span>
+          </div>
         </div>
+
       </section>
 
     </div>
   </main>
 
-  <!-- 8. Left-Aligned Footer with Cratered Moon Surface -->
+  <!-- Left-Aligned Footer with Cratered Moon Surface -->
   <footer class="site-footer">
     <div class="footer-content">
       <a
@@ -193,10 +204,9 @@
     <img src="moon-footer.png" alt="" class="footer-moon" onerror="this.style.display='none'" />
   </footer>
 
-  <!-- 9. Passcode Gate Pop-up -->
+  <!-- Passcode Gate Pop-up -->
   <div class="modal-backdrop hidden" id="passkeyModal" role="dialog" aria-modal="true" aria-labelledby="modalGreeting">
     <div class="auth-modal-wrap">
-      <!-- Astronaut overlapping top-left of card -->
       <img src="astronaut.png" alt="" class="auth-astronaut" onerror="this.style.display='none'" />
 
       <div class="auth-card">
@@ -240,12 +250,11 @@
           </form>
         </div>
 
-        <!-- Clipped Bottom-Right Watermark -->
         <div class="auth-watermark" aria-hidden="true">fintech</div>
       </div>
     </div>
   </div>
 
 </body>
-              </html>
-                
+                  </html>
+  
