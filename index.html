@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Fin Tech Support LLP — Invoice &amp; Payment</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -13,33 +13,39 @@
   <main class="page-wrapper">
     <div class="container">
 
-      <!-- Brand Header (Tap 3 times to open Admin Gate) -->
-      <header class="brand-header" id="adminTrigger" aria-label="Fin Tech Support">
-        <img
-          src="logo.png"
-          alt="fintech"
-          class="brand-logo"
-          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline-flex';"
-        />
-        <span id="brandFallback" class="brand-fallback" style="display: none;">
-          <span class="brand-wordmark">fintech</span>
-          <img src="astronaut.png" alt="" class="brand-astro-inline" onerror="this.style.display='none'" />
-        </span>
+      <!-- SECTION 1: BRAND HEADER (Triple-tap logo to open Admin Gate) -->
+      <header class="brand-header-bar">
+        <div class="brand-header" id="adminTrigger" aria-label="Fin Tech Support">
+          <img
+            src="logo.png"
+            alt="fintech"
+            class="brand-logo"
+            onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline-flex';"
+          />
+          <span id="brandFallback" class="brand-fallback" style="display: none;">
+            <span class="brand-wordmark">fintech</span>
+            <img src="astronaut.png" alt="" class="brand-astro-inline" onerror="this.style.display='none'" />
+          </span>
+        </div>
+
+        <button type="button" class="btn-logout hidden" id="logoutAdminBtn">Logout</button>
       </header>
 
       <!-- =====================================================
-           SECTION 1: SETTINGS / ADMIN FORM (Active when unlocked)
+           ADMIN / SETTINGS SECTION (Exclusive view when unlocked)
            ===================================================== -->
-      <section class="admin-section hidden" id="adminSection" aria-label="Invoice Settings">
-        <div class="admin-section-top">
-          <div>
-            <span class="admin-tag">Admin Panel</span>
-            <h1 class="admin-title">Hello, Keshu Ji !</h1>
-          </div>
-          <button type="button" class="btn-lock" id="lockAdminBtn">Back to Checkout</button>
+      <section class="admin-section hidden" id="adminSection" aria-label="Admin Panel">
+        <div class="admin-hero-astro">
+          <img src="astronaut_working.png" alt="" class="working-astro-img" onerror="this.style.display='none'" />
+        </div>
+
+        <div class="admin-heading-block">
+          <span class="admin-welcome-sub">Welcome back,</span>
+          <h1 class="admin-welcome-name">Keshu Ji !</h1>
         </div>
 
         <form id="adminForm" class="admin-form" novalidate>
+          <!-- Invoice Meta -->
           <div class="admin-grid">
             <div class="field">
               <label for="cfgOrderId">Invoice / Order ID</label>
@@ -50,19 +56,30 @@
               <input type="text" id="cfgDate" />
             </div>
 
+            <!-- Buyer Details -->
             <div class="field full">
-              <label for="cfgItem1">Item 1 Description</label>
-              <input type="text" id="cfgItem1" />
+              <label for="cfgBuyerName">Billed to — Name</label>
+              <input type="text" id="cfgBuyerName" placeholder="Akhil Mohan" />
             </div>
             <div class="field full">
-              <label for="cfgItem2">Item 2 Description</label>
-              <input type="text" id="cfgItem2" />
+              <label for="cfgBuyerBio">Billed to — Company / Bio</label>
+              <input type="text" id="cfgBuyerBio" placeholder="TATA Capital Finserv, Cochin" />
+            </div>
+          </div>
+
+          <!-- Dynamic Items Builder -->
+          <div class="admin-items-block">
+            <div class="admin-block-header">
+              <span class="admin-block-label">Items (GST Inclusive)</span>
             </div>
 
-            <div class="field">
-              <label for="cfgAmount">Target Amount (₹)</label>
-              <input type="number" id="cfgAmount" min="1" step="0.01" />
-            </div>
+            <div id="adminItemsList" class="admin-items-list"></div>
+
+            <button type="button" class="btn-outline-sm btn-add-item" id="addItemBtn">+ Add Item</button>
+          </div>
+
+          <!-- Discount & Support Note Toggle -->
+          <div class="admin-grid">
             <div class="field">
               <label for="cfgDiscountType">Discount</label>
               <select id="cfgDiscountType">
@@ -71,80 +88,87 @@
                 <option value="percent">Percent (%)</option>
               </select>
             </div>
-
-            <div class="field full hidden" id="discountValueWrap">
+            <div class="field" id="discountValueWrap">
               <label for="cfgDiscountValue">Discount Value</label>
               <input type="number" id="cfgDiscountValue" min="0" step="0.01" value="0" />
             </div>
           </div>
 
+          <label class="admin-checkbox-row" for="cfgShowNote">
+            <input type="checkbox" id="cfgShowNote" checked />
+            <span>Show “Thank you” support note on checkout</span>
+          </label>
+
+          <!-- Actions -->
           <div class="admin-actions">
             <button type="submit" class="btn-primary-sm" id="applySettingsBtn">Apply &amp; View Checkout</button>
-            <button type="button" class="btn-outline-sm" id="copyShareLinkBtn">Copy Shareable Link</button>
+            <div class="admin-actions-row">
+              <button type="button" class="btn-outline-sm" id="copyShareLinkBtn">Copy Shareable Link</button>
+              <button type="button" class="btn-outline-sm" id="shareWhatsappBtn">Share on WhatsApp</button>
+            </div>
           </div>
         </form>
       </section>
 
       <!-- =====================================================
-           SECTION 2: CHECKOUT VIEW (Active by default)
+           CHECKOUT VIEW (Active by default)
            ===================================================== -->
       <section class="checkout-section" id="checkoutSection" aria-label="Checkout">
 
-        <!-- Invoice Metadata Strip -->
-        <div class="meta-row">
-          <div class="meta-col">
-            <span class="meta-label">DATE</span>
-            <span class="meta-value" id="displayDate"></span>
+        <!-- SECTION 2: INVOICE DETAILS -->
+        <div class="invoice-section">
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="meta-label">DATE</span>
+              <span class="meta-value" id="displayDate"></span>
+            </div>
+            <div class="meta-col right">
+              <span class="meta-label">ORDER ID</span>
+              <span class="meta-value" id="displayOrderId">#ORD_PDF1205</span>
+            </div>
           </div>
-          <div class="meta-col right">
-            <span class="meta-label">ORDER ID</span>
-            <span class="meta-value" id="displayOrderId">#ORD_PDF1205</span>
+
+          <!-- Billed To -->
+          <div class="billed-to-block" id="billedToBlock">
+            <span class="billed-label">Billed to:</span>
+            <p class="billed-details" id="displayBilledTo"></p>
+          </div>
+
+          <!-- Dynamic Items List -->
+          <div class="items-section">
+            <h1 class="section-title">Items</h1>
+            <div id="checkoutItemsList"></div>
+          </div>
+
+          <!-- Tax & Total Summary Box -->
+          <div class="summary-card">
+            <div class="summary-row hidden" id="subtotalRow">
+              <span class="summary-label">Subtotal</span>
+              <span class="summary-value" id="displaySubtotal">₹500.00</span>
+            </div>
+            <div class="summary-row hidden" id="discountRow">
+              <span class="summary-label" id="displayDiscountLabel">Discount</span>
+              <span class="summary-value" id="displayDiscount">-₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Taxable Value</span>
+              <span class="summary-value" id="displayTaxable">₹423.73</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">GST (18%)</span>
+              <span class="summary-value" id="displayGst">₹76.27</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total-row">
+              <span class="total-label">Total Payable</span>
+              <span class="total-value" id="displayTotal">₹500.00</span>
+            </div>
           </div>
         </div>
 
-        <!-- Items -->
-        <div class="items-section">
-          <h1 class="section-title">Items</h1>
-
-          <div class="item-row">
-            <span class="item-name" id="displayItem1Name">Website Design &amp; Temporary Hosting</span>
-            <span class="item-price" id="displayItem1Price">₹254.24</span>
-          </div>
-
-          <div class="item-row">
-            <span class="item-name" id="displayItem2Name">PDF Edit with Static QR Code</span>
-            <span class="item-price" id="displayItem2Price">₹169.49</span>
-          </div>
-        </div>
-
-        <!-- Tax & Total Summary Box -->
-        <div class="summary-card">
-          <div class="summary-row hidden" id="subtotalRow">
-            <span class="summary-label">Subtotal</span>
-            <span class="summary-value" id="displaySubtotal">₹500.00</span>
-          </div>
-          <div class="summary-row hidden" id="discountRow">
-            <span class="summary-label" id="displayDiscountLabel">Discount</span>
-            <span class="summary-value" id="displayDiscount">-₹0.00</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-label">Taxable Value</span>
-            <span class="summary-value" id="displayTaxable">₹423.73</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-label">GST (18%)</span>
-            <span class="summary-value" id="displayGst">₹76.27</span>
-          </div>
-
-          <div class="summary-divider"></div>
-
-          <div class="summary-row total-row">
-            <span class="total-label">Total Payable</span>
-            <span class="total-value" id="displayTotal">₹500.00</span>
-          </div>
-        </div>
-
-        <!-- Grouped BharatPe QR & Merchant Block -->
+        <!-- SECTION 3: PAYMENT -->
         <div class="payment-section">
           <div class="bharatpe-wrap">
             <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'" />
@@ -152,10 +176,16 @@
 
           <div class="qr-card">
             <div id="qrcode" class="qr-box"></div>
-            <div class="qr-center-badge">
-              <img src="astronaut.png" alt="" onerror="this.parentElement.style.display='none'" />
-            </div>
           </div>
+
+          <button type="button" class="save-qr-btn" id="saveQrBtn">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Save QR</span>
+          </button>
 
           <div class="merchant-block">
             <div class="merchant-title-row">
@@ -166,7 +196,17 @@
                 </svg>
               </span>
             </div>
-            <p class="upi-handle">BHARATPE••••••••5646@unitype</p>
+
+            <div class="upi-handle-row">
+              <span class="upi-handle">BHARATPE••••••••5646@unitype</span>
+              <button type="button" class="copy-upi-btn" id="copyUpiBtn" aria-label="Copy UPI ID" title="Copy UPI ID">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyUpiLabel">Copy</span>
+              </button>
+            </div>
           </div>
 
           <div class="network-badges">
@@ -175,7 +215,7 @@
           </div>
 
           <!-- Pay Action Button & Security Line -->
-          <a href="#" id="payUpiBtn" class="btn-pay">Pay ₹500.00 via UPI &rarr;</a>
+          <a href="#" id="payUpiBtn" class="btn-pay">Pay now</a>
 
           <div class="secured-line">
             <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true">
@@ -185,29 +225,56 @@
           </div>
         </div>
 
+        <!-- Optional Support Note (Toggleable from Admin Panel) -->
+        <div class="support-note-block" id="supportNoteBlock">
+          <h2 class="support-note-title">Thank you<br />for your support.</h2>
+          <div class="support-note-rule"></div>
+          <p class="support-note-body">
+            100% of this payment goes towards funding a jobless guy’s evening “Tea and Players cigarette.” Your kindness is noted!
+          </p>
+        </div>
+
       </section>
 
     </div>
   </main>
 
-  <!-- Left-Aligned Footer with Cratered Moon Surface -->
-  <footer class="site-footer">
-    <div class="footer-content">
-      <a
-        href="https://wa.me/919143374502"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="trouble-link"
-      >Having trouble ?</a>
-      <p class="copyright">© 2026 Fin Tech Support LLP. All rights reserved.</p>
+  <!-- SECTION 4: EDITORIAL LUNAR FOOTER -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-top-grid">
+        <div class="footer-left-info">
+          <p class="footer-address">
+            7th Floor, Lulu Cyber Tower 2,<br />
+            Infopark Campus, Kakkanad, Kochi
+          </p>
+          <a
+            href="https://wa.me/919143374502"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="trouble-link"
+          >Having trouble?</a>
+        </div>
+
+        <p class="footer-copyright-vertical">
+          © 2026 Fin Tech Support LLP.<br />
+          All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-visual-stage">
+        <div class="footer-giant-wordmark" aria-hidden="true">fintech</div>
+        <img src="footer-astro.png" alt="" class="footer-astro-img" onerror="this.style.display='none'" />
+      </div>
     </div>
-    <img src="moon-footer.png" alt="" class="footer-moon" onerror="this.style.display='none'" />
+
+    <img src="footer-moon.png" alt="" class="footer-moon-bg" onerror="this.style.display='none'" />
   </footer>
 
-  <!-- Passcode Gate Pop-up -->
+  <!-- PASSCODE GATE POP-UP -->
   <div class="modal-backdrop hidden" id="passkeyModal" role="dialog" aria-modal="true" aria-labelledby="modalGreeting">
     <div class="auth-modal-wrap">
-      <img src="astronaut.png" alt="" class="auth-astronaut" onerror="this.style.display='none'" />
+      <img src="astronaut-modal.png" alt="" class="auth-astronaut" onerror="this.style.display='none'" />
 
       <div class="auth-card">
         <button type="button" class="auth-close" id="closeModalBtn" aria-label="Close">
@@ -256,5 +323,5 @@
   </div>
 
 </body>
-                  </html>
-  
+  </html>
+              
