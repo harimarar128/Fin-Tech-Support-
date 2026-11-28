@@ -2,82 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fin Tech Support LLP — Payment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fin Tech Support LLP — Invoice &amp; Payment</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
 
   <main class="page-wrapper">
     <div class="container">
 
-      <!-- 1. Header / Brand Logo (Tap 3 times to unlock Admin Settings) -->
-      <header class="brand-header" id="adminTrigger" title="Fin Tech Support">
-        <span class="brand-wordmark">fintech</span>
-        <img src="astronaut.png" alt="Astronaut" class="brand-icon" onerror="this.style.display='none'" />
+      <!-- 1. Brand Header (Tap 3 times to open Admin Gate) -->
+      <header class="brand-header" id="adminTrigger" aria-label="Fin Tech Support">
+        <img
+          src="logo.png"
+          alt="fintech"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline-flex';"
+        />
+        <span id="brandFallback" class="brand-fallback" style="display: none;">
+          <span class="brand-wordmark">fintech</span>
+          <img src="astronaut.png" alt="" class="brand-astro-inline" onerror="this.style.display='none'" />
+        </span>
       </header>
 
-      <!-- Inline Admin Settings Panel (Hidden until Passkey verified) -->
-      <section class="admin-panel hidden" id="adminPanel">
-        <div class="admin-panel-header">
+      <!-- 2. Inline Admin Settings Panel (Hidden until passcode verified) -->
+      <section class="admin-panel hidden" id="adminPanel" aria-label="Invoice Settings">
+        <div class="admin-panel-top">
           <div>
-            <span class="admin-badge">Admin Mode</span>
-            <h3>Keshu Ji ! — Invoice Settings</h3>
+            <span class="admin-tag">Admin Panel</span>
+            <h2 class="admin-title">Hello, Keshu Ji !</h2>
           </div>
           <button type="button" class="btn-lock" id="lockAdminBtn">Lock</button>
         </div>
 
         <div class="admin-grid">
           <div class="field">
-            <label for="cfgOrderId">Order ID</label>
-            <input type="text" id="cfgOrderId" />
+            <label for="cfgOrderId">Invoice / Order ID</label>
+            <input type="text" id="cfgOrderId" placeholder="#ORD_PDF1205" />
           </div>
           <div class="field">
-            <label for="cfgDate">Date</label>
-            <input type="text" id="cfgDate" />
+            <label for="cfgDate">Invoice Date</label>
+            <input type="text" id="cfgDate" placeholder="28 Nov 2026" />
           </div>
+
           <div class="field full">
-            <label for="cfgItem1">Item 1 Name (60%)</label>
+            <label for="cfgItem1">Item 1 Description</label>
             <input type="text" id="cfgItem1" />
           </div>
           <div class="field full">
-            <label for="cfgItem2">Item 2 Name (40%)</label>
+            <label for="cfgItem2">Item 2 Description</label>
             <input type="text" id="cfgItem2" />
           </div>
+
           <div class="field">
-            <label for="cfgAmount">Gross Total (₹)</label>
+            <label for="cfgAmount">Target Amount (₹)</label>
             <input type="number" id="cfgAmount" min="1" step="0.01" />
           </div>
           <div class="field">
-            <label for="cfgDiscountType">Discount Type</label>
+            <label for="cfgDiscountType">Discount</label>
             <select id="cfgDiscountType">
               <option value="none">None</option>
               <option value="flat">Flat (₹)</option>
               <option value="percent">Percent (%)</option>
             </select>
           </div>
-          <div class="field full" id="discountValueWrap">
+
+          <div class="field full hidden" id="discountValueWrap">
             <label for="cfgDiscountValue">Discount Value</label>
             <input type="number" id="cfgDiscountValue" min="0" step="0.01" value="0" />
           </div>
-          <div class="field full">
-            <label for="cfgUpiId">Actual UPI ID (for QR & Pay Link)</label>
-            <input type="text" id="cfgUpiId" />
-          </div>
-          <div class="field full">
-            <label for="cfgMaskedUpi">Displayed Masked UPI ID</label>
-            <input type="text" id="cfgMaskedUpi" />
-          </div>
         </div>
 
-        <button type="button" class="btn-apply" id="applySettingsBtn">Apply &amp; Update QR</button>
+        <div class="admin-actions">
+          <button type="button" class="btn-primary-sm" id="applySettingsBtn">Apply Changes</button>
+          <button type="button" class="btn-outline-sm" id="copyShareLinkBtn">Copy Shareable Link</button>
+        </div>
       </section>
 
-      <!-- 2. Order Metadata -->
+      <!-- 3. Invoice Metadata Strip -->
       <section class="meta-row">
         <div class="meta-col">
           <span class="meta-label">DATE</span>
@@ -89,9 +93,9 @@
         </div>
       </section>
 
-      <!-- 3. Order Items -->
+      <!-- 4. Order Items -->
       <section class="items-section">
-        <h2 class="section-title">Order Items</h2>
+        <h1 class="section-title">Order Items</h1>
 
         <div class="item-row">
           <span class="item-name" id="displayItem1Name">Website Design &amp; Temporary Hosting</span>
@@ -104,8 +108,16 @@
         </div>
       </section>
 
-      <!-- 4. Tax & Total Summary Card -->
+      <!-- 5. Tax & Total Summary Box -->
       <section class="summary-card">
+        <div class="summary-row hidden" id="subtotalRow">
+          <span class="summary-label">Subtotal</span>
+          <span class="summary-value" id="displaySubtotal">₹500.00</span>
+        </div>
+        <div class="summary-row hidden" id="discountRow">
+          <span class="summary-label" id="displayDiscountLabel">Discount</span>
+          <span class="summary-value" id="displayDiscount">-₹0.00</span>
+        </div>
         <div class="summary-row">
           <span class="summary-label">Taxable Value</span>
           <span class="summary-value" id="displayTaxable">₹423.73</span>
@@ -114,60 +126,50 @@
           <span class="summary-label">GST (18%)</span>
           <span class="summary-value" id="displayGst">₹76.27</span>
         </div>
-        <div class="summary-row discount-row hidden" id="discountRow">
-          <span class="summary-label" id="displayDiscountLabel">Discount</span>
-          <span class="summary-value discount-val" id="displayDiscount">-₹0.00</span>
-        </div>
+
         <div class="summary-divider"></div>
+
         <div class="summary-row total-row">
           <span class="total-label">Total Payable</span>
           <span class="total-value" id="displayTotal">₹500.00</span>
         </div>
       </section>
 
-      <!-- 5. QR Payment Block -->
-      <section class="qr-section">
-        <div class="bharatpe-brand">
-          <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-          <span class="bharatpe-fallback" style="display:none;">
-            <span class="bp-dot"></span><strong>Bharat</strong><span class="bp-pe">Pe</span>
-          </span>
+      <!-- 6. Grouped BharatPe QR & Merchant Block -->
+      <section class="payment-section">
+        <div class="bharatpe-wrap">
+          <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'" />
         </div>
 
         <div class="qr-card">
-          <div id="qrcode" class="qr-canvas-wrap"></div>
-          <div class="qr-center-icon">
-            <img src="astronaut.png" alt="Icon" onerror="this.parentElement.style.display='none'" />
+          <div id="qrcode" class="qr-box"></div>
+          <div class="qr-center-badge">
+            <img src="astronaut.png" alt="" onerror="this.parentElement.style.display='none'" />
           </div>
         </div>
 
-        <!-- 6. Merchant & Network Badges -->
-        <div class="merchant-info">
-          <div class="merchant-name-row">
-            <span class="merchant-name" id="displayMerchantName">M/s Fin Tech Support LLP.</span>
-            <span class="verified-badge" aria-label="Verified">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+        <div class="merchant-block">
+          <div class="merchant-title-row">
+            <span class="merchant-name">M/s Fin Tech Support LLP.</span>
+            <span class="verified-icon" aria-label="Verified Merchant">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
               </svg>
             </span>
           </div>
-          <p class="upi-id" id="displayUpiId">BHARATPE••••••••5646@unitype</p>
+          <p class="upi-handle">BHARATPE••••••••5646@unitype</p>
         </div>
 
         <div class="network-badges">
-          <img src="unity.png" alt="Unity Small Finance Bank" class="badge-img unity-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-          <span class="badge-fallback unity-fallback" style="display:none;"><strong># UNITY</strong></span>
-
-          <img src="upi.png" alt="UPI" class="badge-img upi-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-          <span class="badge-fallback upi-fallback" style="display:none;"><strong>UPI</strong></span>
+          <img src="unity-bank.png" alt="Unity Small Finance Bank" class="badge-img" onerror="this.style.display='none'" />
+          <img src="upi.png" alt="UPI" class="badge-img" onerror="this.style.display='none'" />
         </div>
-      </section>
 
-      <!-- 7. Action Button & Trust Badge -->
-      <section class="action-section">
+        <!-- 7. Pay Action Button & Security Line -->
         <a href="#" id="payUpiBtn" class="btn-pay">Pay ₹500.00 via UPI &rarr;</a>
-        <div class="secured-note">
-          <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12">
+
+        <div class="secured-line">
+          <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
           </svg>
           <span>Secured by UPI</span>
@@ -177,45 +179,73 @@
     </div>
   </main>
 
-  <!-- 8. Footer -->
+  <!-- 8. Left-Aligned Footer with Cratered Moon Surface -->
   <footer class="site-footer">
     <div class="footer-content">
-      <a href="#" id="troubleLink" class="trouble-link">Having trouble ?</a>
+      <a
+        href="https://wa.me/919143374502"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="trouble-link"
+      >Having trouble ?</a>
       <p class="copyright">© 2026 Fin Tech Support LLP. All rights reserved.</p>
     </div>
+    <img src="moon-footer.png" alt="" class="footer-moon" onerror="this.style.display='none'" />
   </footer>
 
-  <!-- 9. Passkey Modal -->
-  <div class="modal-backdrop hidden" id="passkeyModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Keshu Ji !</h3>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+  <!-- 9. Passcode Gate Pop-up -->
+  <div class="modal-backdrop hidden" id="passkeyModal" role="dialog" aria-modal="true" aria-labelledby="modalGreeting">
+    <div class="auth-modal-wrap">
+      <!-- Astronaut overlapping top-left of card -->
+      <img src="astronaut.png" alt="" class="auth-astronaut" onerror="this.style.display='none'" />
+
+      <div class="auth-card">
+        <button type="button" class="auth-close" id="closeModalBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="auth-body">
+          <h2 class="auth-greeting" id="modalGreeting">
+            <span class="greeting-hello">Hello,</span>
+            <span class="greeting-name">Keshu Ji !</span>
+          </h2>
+          <p class="auth-subtitle">Use your password to access admin panel.</p>
+
+          <form id="passkeyForm" novalidate>
+            <div class="auth-input-group" id="passkeyInputGroup">
+              <svg class="input-lock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="3"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input
+                type="password"
+                id="passkeyInput"
+                placeholder="Enter password"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <p class="auth-error hidden" id="passkeyError">Incorrect password. Please try again.</p>
+
+            <button type="submit" class="auth-submit-btn">
+              <span class="auth-btn-label">Get Me In</span>
+              <svg class="auth-btn-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Clipped Bottom-Right Watermark -->
+        <div class="auth-watermark" aria-hidden="true">fintech</div>
       </div>
-      <p class="modal-sub">Enter passkey to unlock invoice settings.</p>
-      <form id="passkeyForm">
-        <input type="password" id="passkeyInput" placeholder="Enter passkey" autocomplete="off" required />
-        <p class="modal-error hidden" id="passkeyError">Incorrect passkey. Try again.</p>
-        <button type="submit" class="btn-unlock">Unlock Settings</button>
-      </form>
     </div>
   </div>
 
-  <!-- Support / Having Trouble Modal -->
-  <div class="modal-backdrop hidden" id="troubleModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Having trouble ?</h3>
-        <button type="button" class="modal-close" id="closeTroubleBtn" aria-label="Close">&times;</button>
-      </div>
-      <p class="modal-sub">If the UPI button doesn't open your app automatically, scan the QR code from GPay, PhonePe, or Paytm—or copy the UPI ID below.</p>
-      <div class="copy-box">
-        <span id="copyUpiText">BHARATPE••••••••5646@unitype</span>
-        <button type="button" class="btn-copy" id="copyUpiBtn">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
 </body>
-</html>
+              </html>
+                
