@@ -13,7 +13,6 @@
     unlocked: false
   };
 
-  let qrInstance = null;
   let tapTimestamps = [];
 
   const el = {
@@ -121,12 +120,12 @@
   function renderQr(upiUrl) {
     if (!el.qrCodeBox || typeof QRCode === 'undefined') return;
     el.qrCodeBox.innerHTML = '';
-    qrInstance = new QRCode(el.qrCodeBox, {
+    new QRCode(el.qrCodeBox, {
       text: upiUrl,
       width: 162,
       height: 162,
-      colorDark: '#2F3E46',
-      colorLight: '#FFFFFF',
+      colorDark: '#232323',
+      colorLight: '#FBF7F4',
       correctLevel: QRCode.CorrectLevel.H
     });
   }
@@ -286,4 +285,4 @@
     renderCheckout();
   });
 })();
-      
+                                      
