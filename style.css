@@ -1107,3 +1107,102 @@ body {
     font-size: 11.5px;
   }
 }
+
+/* ===== SQUARE-CORNER DESIGN & PAYMENT CARD ===== */
+html body *,
+html body *::before,
+html body *::after {
+  border-radius: 0 !important;
+}
+
+.checkout-section .payment-section {
+  border-top: 1px solid var(--c-silver);
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.checkout-section .payment-card {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--c-silver);
+  padding: 28px 12px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  background: var(--c-white);
+  overflow: hidden;
+}
+
+.payment-card .save-qr-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  margin: 0;
+  border: 1px solid transparent;
+  color: var(--c-slate);
+  background: var(--c-white);
+}
+
+.payment-card .save-qr-btn:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 1px;
+}
+
+.payment-card .bharatpe-wrap {
+  margin: 0 0 18px;
+  padding: 0 42px;
+}
+
+.payment-card .qr-card {
+  padding: 12px;
+  margin: 0 0 20px;
+  border: 0;
+}
+
+.payment-card .merchant-block {
+  width: 100%;
+  margin: 0 0 20px;
+}
+
+.payment-card .merchant-title-row {
+  margin: 0 0 10px;
+  padding: 5px 8px;
+  background: rgba(214, 214, 214, 0.32);
+}
+
+.payment-card .upi-handle-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.payment-card .network-badges {
+  margin: 0;
+}
+
+.checkout-section .action-section,
+.checkout-section .support-note-block {
+  border-top: 1px solid var(--c-silver);
+  padding-top: 24px;
+}
+
+.checkout-section .action-section {
+  align-items: center;
+  padding-bottom: 24px;
+}
+
+.checkout-section .secured-line {
+  justify-content: center;
+}
+
+.checkout-section .support-note-block {
+  margin-top: 0;
+}
