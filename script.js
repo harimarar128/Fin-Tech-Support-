@@ -1,254 +1,346 @@
-// ===== CONFIGURATION =====
-const ADMIN_PASSKEY = "keshu123"; // Change your passkey here
+(() => {
+  "use strict";
 
-const invoiceState = {
-  date: "28 Nov 2026",
-  orderId: "#ORD_PDF1205",
-  item1Name: "Website Design & Temporary Hosting",
-  item2Name: "PDF Edit with Static QR Code",
-  grossTotal: 500.0,
-  discountType: "none", // "none" | "flat" | "percent"
-  discountValue: 0,
-  merchantName: "M/s Fin Tech Support LLP.",
-  upiId: "BHARATPE.9000005646@unitype", // Replace with your exact BharatPe UPI ID
-  maskedUpiId: "BHARATPE••••••••5646@unitype"
-};
+  // ===== FIXED SYSTEM CONSTANTS =====
+  const ADMIN_PASSCODE = "Udayip@2K26";
+  const MERCHANT_NAME = "M/s Fin Tech Support LLP.";
+  const MERCHANT_UPI_ID = "BHARATPE2L0U0P9U3U75646@unitype";
+  const GST_RATE = 0.18;
+  const ITEM1_RATIO = 0.6; // Internal 60/40 split (hidden from customer UI)
 
-// ===== DOM REFERENCES =====
-const el = {
-  displayDate: document.getElementById("displayDate"),
-  displayOrderId: document.getElementById("displayOrderId"),
-  displayItem1Name: document.getElementById("displayItem1Name"),
-  displayItem1Price: document.getElementById("displayItem1Price"),
-  displayItem2Name: document.getElementById("displayItem2Name"),
-  displayItem2Price: document.getElementById("displayItem2Price"),
-  displayTaxable: document.getElementById("displayTaxable"),
-  displayGst: document.getElementById("displayGst"),
-  discountRow: document.getElementById("discountRow"),
-  displayDiscountLabel: document.getElementById("displayDiscountLabel"),
-  displayDiscount: document.getElementById("displayDiscount"),
-  displayTotal: document.getElementById("displayTotal"),
-  displayMerchantName: document.getElementById("displayMerchantName"),
-  displayUpiId: document.getElementById("displayUpiId"),
-  payUpiBtn: document.getElementById("payUpiBtn"),
-  qrContainer: document.getElementById("qrcode"),
+  // ===== DEFAULT INVOICE STATE =====
+  const state = {
+    orderId: "#ORD_PDF1205",
+    date: "28 Nov 2026",
+    item1Name: "Website Design & Temporary Hosting",
+    item2Name: "PDF Edit with Static QR Code",
+    amount: 500.0,
+    discountType: "none", // "none" | "flat" | "percent"
+    discountValue: 0
+  };
 
-  // Admin & Modals
-  adminTrigger: document.getElementById("adminTrigger"),
-  adminPanel: document.getElementById("adminPanel"),
-  lockAdminBtn: document.getElementById("lockAdminBtn"),
-  applySettingsBtn: document.getElementById("applySettingsBtn"),
-  passkeyModal: document.getElementById("passkeyModal"),
-  closeModalBtn: document.getElementById("closeModalBtn"),
-  passkeyForm: document.getElementById("passkeyForm"),
-  passkeyInput: document.getElementById("passkeyInput"),
-  passkeyError: document.getElementById("passkeyError"),
+  // ===== DOM ELEMENTS =====
+  const el = {
+    adminTrigger: document.getElementById("adminTrigger"),
+    adminPanel: document.getElementById("adminPanel"),
+    lockAdminBtn: document.getElementById("lockAdminBtn"),
+    applySettingsBtn: document.getElementById("applySettingsBtn"),
+    copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
 
-  // Settings Inputs
-  cfgOrderId: document.getElementById("cfgOrderId"),
-  cfgDate: document.getElementById("cfgDate"),
-  cfgItem1: document.getElementById("cfgItem1"),
-  cfgItem2: document.getElementById("cfgItem2"),
-  cfgAmount: document.getElementById("cfgAmount"),
-  cfgDiscountType: document.getElementById("cfgDiscountType"),
-  cfgDiscountValue: document.getElementById("cfgDiscountValue"),
-  discountValueWrap: document.getElementById("discountValueWrap"),
-  cfgUpiId: document.getElementById("cfgUpiId"),
-  cfgMaskedUpi: document.getElementById("cfgMaskedUpi"),
+    // Admin inputs
+    cfgOrderId: document.getElementById("cfgOrderId"),
+    cfgDate: document.getElementById("cfgDate"),
+    cfgItem1: document.getElementById("cfgItem1"),
+    cfgItem2: document.getElementById("cfgItem2"),
+    cfgAmount: document.getElementById("cfgAmount"),
+    cfgDiscountType: document.getElementById("cfgDiscountType"),
+    cfgDiscountValue: document.getElementById("cfgDiscountValue"),
+    discountValueWrap: document.getElementById("discountValueWrap"),
 
-  // Trouble Modal
-  troubleLink: document.getElementById("troubleLink"),
-  troubleModal: document.getElementById("troubleModal"),
-  closeTroubleBtn: document.getElementById("closeTroubleBtn"),
-  copyUpiText: document.getElementById("copyUpiText"),
-  copyUpiBtn: document.getElementById("copyUpiBtn")
-};
+    // Customer display
+    displayDate: document.getElementById("displayDate"),
+    displayOrderId: document.getElementById("displayOrderId"),
+    displayItem1Name: document.getElementById("displayItem1Name"),
+    displayItem1Price: document.getElementById("displayItem1Price"),
+    displayItem2Name: document.getElementById("displayItem2Name"),
+    displayItem2Price: document.getElementById("displayItem2Price"),
+    subtotalRow: document.getElementById("subtotalRow"),
+    displaySubtotal: document.getElementById("displaySubtotal"),
+    discountRow: document.getElementById("discountRow"),
+    displayDiscountLabel: document.getElementById("displayDiscountLabel"),
+    displayDiscount: document.getElementById("displayDiscount"),
+    displayTaxable: document.getElementById("displayTaxable"),
+    displayGst: document.getElementById("displayGst"),
+    displayTotal: document.getElementById("displayTotal"),
+    qrContainer: document.getElementById("qrcode"),
+    payUpiBtn: document.getElementById("payUpiBtn"),
 
-// ===== FORMATTER =====
-function formatINR(num) {
-  return "₹" + Number(num).toFixed(2);
-}
+    // Passcode modal
+    passkeyModal: document.getElementById("passkeyModal"),
+    closeModalBtn: document.getElementById("closeModalBtn"),
+    passkeyForm: document.getElementById("passkeyForm"),
+    passkeyInputGroup: document.getElementById("passkeyInputGroup"),
+    passkeyInput: document.getElementById("passkeyInput"),
+    passkeyError: document.getElementById("passkeyError")
+  };
 
-// ===== CORE RENDER =====
-function renderInvoice() {
-  const gross = Math.max(0, Number(invoiceState.grossTotal) || 0);
-  let discountAmt = 0;
-
-  if (invoiceState.discountType === "flat") {
-    discountAmt = Math.min(gross, Math.max(0, Number(invoiceState.discountValue) || 0));
-  } else if (invoiceState.discountType === "percent") {
-    const pct = Math.min(100, Math.max(0, Number(invoiceState.discountValue) || 0));
-    discountAmt = (gross * pct) / 100;
+  // ===== HELPERS =====
+  function formatINR(value) {
+    return "₹" + Number(value).toFixed(2);
   }
 
-  const finalPayable = Math.max(0, +(gross - discountAmt).toFixed(2));
-
-  // Reverse-calculate 18% GST from final payable and split taxable 60:40
-  const taxable = +(finalPayable / 1.18).toFixed(2);
-  const gst = +(finalPayable - taxable).toFixed(2);
-  const item1Price = +(taxable * 0.6).toFixed(2);
-  const item2Price = +(taxable - item1Price).toFixed(2);
-
-  // Update DOM
-  el.displayDate.textContent = invoiceState.date;
-  el.displayOrderId.textContent = invoiceState.orderId;
-  el.displayItem1Name.textContent = invoiceState.item1Name;
-  el.displayItem2Name.textContent = invoiceState.item2Name;
-  el.displayItem1Price.textContent = formatINR(item1Price);
-  el.displayItem2Price.textContent = formatINR(item2Price);
-  el.displayTaxable.textContent = formatINR(taxable);
-  el.displayGst.textContent = formatINR(gst);
-  el.displayTotal.textContent = formatINR(finalPayable);
-
-  if (discountAmt > 0) {
-    el.discountRow.classList.remove("hidden");
-    el.displayDiscountLabel.textContent =
-      invoiceState.discountType === "percent"
-        ? `Discount (${invoiceState.discountValue}%)`
-        : "Discount";
-    el.displayDiscount.textContent = "-" + formatINR(discountAmt);
-  } else {
-    el.discountRow.classList.add("hidden");
+  function round2(num) {
+    return Math.round((num + Number.EPSILON) * 100) / 100;
   }
 
-  el.displayMerchantName.textContent = invoiceState.merchantName;
-  el.displayUpiId.textContent = invoiceState.maskedUpiId;
-  el.copyUpiText.textContent = invoiceState.upiId;
+  // ===== LOAD STATE FROM URL QUERY PARAMS =====
+  function loadFromQueryParams() {
+    const params = new URLSearchParams(window.location.search);
 
-  // Build UPI deep link
-  const upiParams = new URLSearchParams({
-    pa: invoiceState.upiId,
-    pn: invoiceState.merchantName,
-    tr: invoiceState.orderId.replace("#", ""),
-    tn: `Order ${invoiceState.orderId}`,
-    am: finalPayable.toFixed(2),
-    cu: "INR"
-  });
-  const upiUrl = `upi://pay?${upiParams.toString()}`;
-
-  el.payUpiBtn.href = upiUrl;
-  el.payUpiBtn.innerHTML = `Pay ${formatINR(finalPayable)} via UPI &rarr;`;
-
-  // Regenerate QR Code
-  el.qrContainer.innerHTML = "";
-  new QRCode(el.qrContainer, {
-    text: upiUrl,
-    width: 220,
-    height: 220,
-    colorDark: "#0a141f",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-}
-
-// ===== SYNC SETTINGS FORM =====
-function populateSettingsForm() {
-  el.cfgOrderId.value = invoiceState.orderId;
-  el.cfgDate.value = invoiceState.date;
-  el.cfgItem1.value = invoiceState.item1Name;
-  el.cfgItem2.value = invoiceState.item2Name;
-  el.cfgAmount.value = invoiceState.grossTotal;
-  el.cfgDiscountType.value = invoiceState.discountType;
-  el.cfgDiscountValue.value = invoiceState.discountValue;
-  el.cfgUpiId.value = invoiceState.upiId;
-  el.cfgMaskedUpi.value = invoiceState.maskedUpiId;
-  toggleDiscountInput();
-}
-
-function toggleDiscountInput() {
-  if (el.cfgDiscountType.value === "none") {
-    el.discountValueWrap.classList.add("hidden");
-  } else {
-    el.discountValueWrap.classList.remove("hidden");
-  }
-}
-
-el.cfgDiscountType.addEventListener("change", toggleDiscountInput);
-
-// ===== ADMIN TRIGGER (3 quick taps on fintech logo) =====
-let tapCount = 0;
-let tapTimer = null;
-
-el.adminTrigger.addEventListener("click", () => {
-  tapCount++;
-  clearTimeout(tapTimer);
-  if (tapCount >= 3) {
-    tapCount = 0;
-    if (el.adminPanel.classList.contains("hidden")) {
-      el.passkeyInput.value = "";
-      el.passkeyError.classList.add("hidden");
-      el.passkeyModal.classList.remove("hidden");
-      setTimeout(() => el.passkeyInput.focus(), 50);
+    if (params.has("id") && params.get("id").trim()) {
+      const rawId = params.get("id").trim();
+      state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
     }
-  } else {
+    if (params.has("date") && params.get("date").trim()) {
+      state.date = params.get("date").trim();
+    }
+    if (params.has("i1") && params.get("i1").trim()) {
+      state.item1Name = params.get("i1").trim();
+    }
+    if (params.has("i2") && params.get("i2").trim()) {
+      state.item2Name = params.get("i2").trim();
+    }
+    if (params.has("amt")) {
+      const parsedAmt = parseFloat(params.get("amt"));
+      if (!Number.isNaN(parsedAmt) && parsedAmt > 0) {
+        state.amount = parsedAmt;
+      }
+    }
+    if (params.has("dtype")) {
+      const dt = params.get("dtype").toLowerCase();
+      if (dt === "flat" || dt === "percent" || dt === "none") {
+        state.discountType = dt;
+      }
+    }
+    if (params.has("dval")) {
+      const parsedVal = parseFloat(params.get("dval"));
+      if (!Number.isNaN(parsedVal) && parsedVal >= 0) {
+        state.discountValue = parsedVal;
+      }
+    }
+  }
+
+  // ===== BUILD SHAREABLE URL =====
+  function buildShareableUrl() {
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams();
+
+    params.set("id", state.orderId.replace(/^#/, ""));
+    params.set("date", state.date);
+    params.set("amt", state.amount.toFixed(2));
+    params.set("i1", state.item1Name);
+    params.set("i2", state.item2Name);
+
+    if (state.discountType !== "none" && state.discountValue > 0) {
+      params.set("dtype", state.discountType);
+      params.set("dval", String(state.discountValue));
+    }
+
+    url.search = params.toString();
+    return url.toString();
+  }
+
+  // ===== RENDER INVOICE & QR =====
+  function renderInvoice() {
+    const baseAmount = Math.max(0, Number(state.amount) || 0);
+    let discountAmount = 0;
+
+    if (state.discountType === "flat") {
+      discountAmount = Math.min(baseAmount, Math.max(0, Number(state.discountValue) || 0));
+    } else if (state.discountType === "percent") {
+      const pct = Math.min(100, Math.max(0, Number(state.discountValue) || 0));
+      discountAmount = round2((baseAmount * pct) / 100);
+    }
+
+    const totalPayable = round2(Math.max(0, baseAmount - discountAmount));
+    const taxableValue = round2(totalPayable / (1 + GST_RATE));
+    const gstAmount = round2(totalPayable - taxableValue);
+
+    const item1Price = round2(taxableValue * ITEM1_RATIO);
+    const item2Price = round2(taxableValue - item1Price);
+
+    // Update UI text
+    el.displayDate.textContent = state.date;
+    el.displayOrderId.textContent = state.orderId;
+    el.displayItem1Name.textContent = state.item1Name;
+    el.displayItem2Name.textContent = state.item2Name;
+    el.displayItem1Price.textContent = formatINR(item1Price);
+    el.displayItem2Price.textContent = formatINR(item2Price);
+    el.displayTaxable.textContent = formatINR(taxableValue);
+    el.displayGst.textContent = formatINR(gstAmount);
+    el.displayTotal.textContent = formatINR(totalPayable);
+
+    if (discountAmount > 0) {
+      el.subtotalRow.classList.remove("hidden");
+      el.discountRow.classList.remove("hidden");
+      el.displaySubtotal.textContent = formatINR(baseAmount);
+      el.displayDiscountLabel.textContent =
+        state.discountType === "percent"
+          ? `Discount (${state.discountValue}%)`
+          : "Discount";
+      el.displayDiscount.textContent = `-${formatINR(discountAmount)}`;
+    } else {
+      el.subtotalRow.classList.add("hidden");
+      el.discountRow.classList.add("hidden");
+    }
+
+    // Build direct UPI link
+    const cleanRef = state.orderId.replace(/[^a-zA-Z0-9_-]/g, "");
+    const upiParams = new URLSearchParams({
+      pa: MERCHANT_UPI_ID,
+      pn: MERCHANT_NAME,
+      tr: cleanRef,
+      tn: `Order ${state.orderId}`,
+      am: totalPayable.toFixed(2),
+      cu: "INR"
+    });
+    const upiUrl = `upi://pay?${upiParams.toString()}`;
+
+    el.payUpiBtn.href = upiUrl;
+    el.payUpiBtn.innerHTML = `Pay ${formatINR(totalPayable)} via UPI &rarr;`;
+
+    // Render Level-H QR Code
+    el.qrContainer.innerHTML = "";
+    if (typeof QRCode !== "undefined") {
+      new QRCode(el.qrContainer, {
+        text: upiUrl,
+        width: 220,
+        height: 220,
+        colorDark: "#06151E",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  }
+
+  // ===== ADMIN FORM SYNC =====
+  function populateAdminForm() {
+    el.cfgOrderId.value = state.orderId;
+    el.cfgDate.value = state.date;
+    el.cfgItem1.value = state.item1Name;
+    el.cfgItem2.value = state.item2Name;
+    el.cfgAmount.value = state.amount;
+    el.cfgDiscountType.value = state.discountType;
+    el.cfgDiscountValue.value = state.discountValue;
+    toggleDiscountField();
+  }
+
+  function toggleDiscountField() {
+    if (el.cfgDiscountType.value === "none") {
+      el.discountValueWrap.classList.add("hidden");
+    } else {
+      el.discountValueWrap.classList.remove("hidden");
+    }
+  }
+
+  el.cfgDiscountType.addEventListener("change", toggleDiscountField);
+
+  // ===== TRIPLE-TAP HEADER TO OPEN PASSCODE POP-UP =====
+  let tapCount = 0;
+  let tapTimer = null;
+
+  el.adminTrigger.addEventListener("click", () => {
+    tapCount += 1;
+    clearTimeout(tapTimer);
+
+    if (tapCount >= 3) {
+      tapCount = 0;
+      if (el.adminPanel.classList.contains("hidden")) {
+        openPasskeyModal();
+      }
+      return;
+    }
+
     tapTimer = setTimeout(() => {
       tapCount = 0;
-    }, 600);
-  }
-});
-
-// ===== PASSKEY MODAL =====
-el.closeModalBtn.addEventListener("click", () => {
-  el.passkeyModal.classList.add("hidden");
-});
-
-el.passkeyForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (el.passkeyInput.value.trim() === ADMIN_PASSKEY) {
-    el.passkeyModal.classList.add("hidden");
-    populateSettingsForm();
-    el.adminPanel.classList.remove("hidden");
-  } else {
-    el.passkeyError.classList.remove("hidden");
-    el.passkeyInput.select();
-  }
-});
-
-el.lockAdminBtn.addEventListener("click", () => {
-  el.adminPanel.classList.add("hidden");
-});
-
-el.applySettingsBtn.addEventListener("click", () => {
-  invoiceState.orderId = el.cfgOrderId.value.trim() || invoiceState.orderId;
-  invoiceState.date = el.cfgDate.value.trim() || invoiceState.date;
-  invoiceState.item1Name = el.cfgItem1.value.trim() || invoiceState.item1Name;
-  invoiceState.item2Name = el.cfgItem2.value.trim() || invoiceState.item2Name;
-  invoiceState.grossTotal = parseFloat(el.cfgAmount.value) || 0;
-  invoiceState.discountType = el.cfgDiscountType.value;
-  invoiceState.discountValue = parseFloat(el.cfgDiscountValue.value) || 0;
-  invoiceState.upiId = el.cfgUpiId.value.trim() || invoiceState.upiId;
-  invoiceState.maskedUpiId = el.cfgMaskedUpi.value.trim() || invoiceState.maskedUpiId;
-
-  renderInvoice();
-});
-
-// ===== HAVING TROUBLE MODAL =====
-el.troubleLink.addEventListener("click", (e) => {
-  e.preventDefault();
-  el.troubleModal.classList.remove("hidden");
-});
-
-el.closeTroubleBtn.addEventListener("click", () => {
-  el.troubleModal.classList.add("hidden");
-});
-
-el.copyUpiBtn.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(invoiceState.upiId);
-    el.copyUpiBtn.textContent = "Copied!";
-    setTimeout(() => (el.copyUpiBtn.textContent = "Copy"), 1800);
-  } catch {
-    el.copyUpiBtn.textContent = "Failed";
-  }
-});
-
-// Close modals on backdrop click
-[el.passkeyModal, el.troubleModal].forEach((modal) => {
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.add("hidden");
+    }, 650);
   });
-});
 
-// ===== INIT =====
-renderInvoice();
+  function openPasskeyModal() {
+    el.passkeyInput.value = "";
+    el.passkeyError.classList.add("hidden");
+    el.passkeyInputGroup.classList.remove("shake");
+    el.passkeyModal.classList.remove("hidden");
+    setTimeout(() => el.passkeyInput.focus(), 60);
+  }
+
+  function closePasskeyModal() {
+    el.passkeyModal.classList.add("hidden");
+  }
+
+  el.closeModalBtn.addEventListener("click", closePasskeyModal);
+
+  el.passkeyModal.addEventListener("click", (e) => {
+    if (e.target === el.passkeyModal) {
+      closePasskeyModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !el.passkeyModal.classList.contains("hidden")) {
+      closePasskeyModal();
+    }
+  });
+
+  // ===== PASSCODE VERIFICATION =====
+  el.passkeyForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const entered = el.passkeyInput.value.trim();
+
+    if (entered === ADMIN_PASSCODE) {
+      closePasskeyModal();
+      populateAdminForm();
+      el.adminPanel.classList.remove("hidden");
+      el.adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      el.passkeyError.classList.remove("hidden");
+      el.passkeyInputGroup.classList.remove("shake");
+      void el.passkeyInputGroup.offsetWidth; // restart animation
+      el.passkeyInputGroup.classList.add("shake");
+      el.passkeyInput.select();
+    }
+  });
+
+  // ===== INLINE ADMIN ACTIONS =====
+  el.lockAdminBtn.addEventListener("click", () => {
+    el.adminPanel.classList.add("hidden");
+  });
+
+  el.applySettingsBtn.addEventListener("click", () => {
+    const rawId = el.cfgOrderId.value.trim();
+    if (rawId) {
+      state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
+    }
+    state.date = el.cfgDate.value.trim() || state.date;
+    state.item1Name = el.cfgItem1.value.trim() || state.item1Name;
+    state.item2Name = el.cfgItem2.value.trim() || state.item2Name;
+
+    const newAmt = parseFloat(el.cfgAmount.value);
+    if (!Number.isNaN(newAmt) && newAmt > 0) {
+      state.amount = newAmt;
+    }
+
+    state.discountType = el.cfgDiscountType.value;
+    state.discountValue =
+      state.discountType === "none" ? 0 : Math.max(0, parseFloat(el.cfgDiscountValue.value) || 0);
+
+    renderInvoice();
+
+    // Sync current browser URL without reloading
+    window.history.replaceState({}, "", buildShareableUrl());
+
+    el.applySettingsBtn.textContent = "Updated ✓";
+    setTimeout(() => {
+      el.applySettingsBtn.textContent = "Apply Changes";
+    }, 1500);
+  });
+
+  el.copyShareLinkBtn.addEventListener("click", async () => {
+    const shareUrl = buildShareableUrl();
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      el.copyShareLinkBtn.textContent = "Link Copied ✓";
+    } catch {
+      window.prompt("Copy this invoice link:", shareUrl);
+      el.copyShareLinkBtn.textContent = "Ready";
+    }
+    setTimeout(() => {
+      el.copyShareLinkBtn.textContent = "Copy Shareable Link";
+    }, 1800);
+  });
+
+  // ===== INITIALIZE =====
+  loadFromQueryParams();
+  renderInvoice();
+})();
     
