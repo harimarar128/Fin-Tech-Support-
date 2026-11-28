@@ -1206,3 +1206,122 @@ html body *::after {
 .checkout-section .support-note-block {
   margin-top: 0;
 }
+
+
+/* ===== PAYMENT CARD REFINEMENT — SINGLE CONTAINER ===== */
+.checkout-section .payment-section {
+  width: 100%;
+  margin: 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--c-silver);
+  text-align: center;
+}
+
+.checkout-section .payment-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 30px 16px 22px;
+  border: 1px solid var(--c-silver);
+  border-radius: 0;
+  background: var(--c-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.payment-card .save-qr-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--c-slate);
+  cursor: pointer;
+}
+
+.payment-card .bharatpe-wrap {
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.payment-card .bharatpe-logo {
+  height: 40px;
+  max-width: 100%;
+}
+
+.payment-card .qr-card {
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+}
+
+.payment-card .qr-box {
+  width: min(224px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.payment-card .qr-box canvas,
+.payment-card .qr-box svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.payment-card .merchant-block {
+  width: 100%;
+  margin: 0 0 18px;
+}
+
+.payment-card .merchant-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 9px;
+  padding: 5px 9px;
+  background: rgba(214, 214, 214, 0.32);
+}
+
+.payment-card .upi-handle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payment-card .network-badges {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+}
+
+@media (max-width: 360px) {
+  .checkout-section .payment-card {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .payment-card .upi-handle {
+    font-size: 11px;
+  }
+}
