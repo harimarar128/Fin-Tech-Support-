@@ -6,7 +6,6 @@
   const MERCHANT_NAME = "M/s Fin Tech Support LLP.";
   const MERCHANT_UPI_ID = "BHARATPE2L0U0P9U3U75646@unitype";
   const GST_RATE = 0.18;
-  const ITEM1_RATIO = 0.6; // Internal 60/40 split
 
   // ===== AUTO CURRENT DATE (DD MMM YYYY) =====
   function getTodayFormatted() {
@@ -20,40 +19,48 @@
   const state = {
     orderId: "#ORD_PDF1205",
     date: getTodayFormatted(),
-    item1Name: "Website Design & Temporary Hosting",
-    item2Name: "PDF Edit with Static QR Code",
-    amount: 500.0,
+    buyerName: "Akhil Mohan",
+    buyerBio: "TATA Capital Finserv, Cochin",
+    items: [
+      { name: "Website Design & Temporary Hosting", desc: "", amount: 300 },
+      { name: "PDF Edit with Static QR Code", desc: "", amount: 200 }
+    ],
     discountType: "none", // "none" | "flat" | "percent"
-    discountValue: 0
+    discountValue: 0,
+    showNote: true
   };
+
+  let qrCodeInstance = null;
 
   // ===== DOM ELEMENTS =====
   const el = {
     adminTrigger: document.getElementById("adminTrigger"),
+    logoutAdminBtn: document.getElementById("logoutAdminBtn"),
     adminSection: document.getElementById("adminSection"),
     checkoutSection: document.getElementById("checkoutSection"),
-    adminForm: document.getElementById("adminForm"),
-    lockAdminBtn: document.getElementById("lockAdminBtn"),
-    applySettingsBtn: document.getElementById("applySettingsBtn"),
-    copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
+    siteFooter: document.getElementById("siteFooter"),
 
-    // Admin form inputs
+    // Admin form
+    adminForm: document.getElementById("adminForm"),
     cfgOrderId: document.getElementById("cfgOrderId"),
     cfgDate: document.getElementById("cfgDate"),
-    cfgItem1: document.getElementById("cfgItem1"),
-    cfgItem2: document.getElementById("cfgItem2"),
-    cfgAmount: document.getElementById("cfgAmount"),
+    cfgBuyerName: document.getElementById("cfgBuyerName"),
+    cfgBuyerBio: document.getElementById("cfgBuyerBio"),
+    adminItemsList: document.getElementById("adminItemsList"),
+    addItemBtn: document.getElementById("addItemBtn"),
     cfgDiscountType: document.getElementById("cfgDiscountType"),
     cfgDiscountValue: document.getElementById("cfgDiscountValue"),
     discountValueWrap: document.getElementById("discountValueWrap"),
+    cfgShowNote: document.getElementById("cfgShowNote"),
+    copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
+    shareWhatsappBtn: document.getElementById("shareWhatsappBtn"),
 
     // Checkout display
     displayDate: document.getElementById("displayDate"),
     displayOrderId: document.getElementById("displayOrderId"),
-    displayItem1Name: document.getElementById("displayItem1Name"),
-    displayItem1Price: document.getElementById("displayItem1Price"),
-    displayItem2Name: document.getElementById("displayItem2Name"),
-    displayItem2Price: document.getElementById("displayItem2Price"),
+    billedToBlock: document.getElementById("billedToBlock"),
+    displayBilledTo: document.getElementById("displayBilledTo"),
+    checkoutItemsList: document.getElementById("checkoutItemsList"),
     subtotalRow: document.getElementById("subtotalRow"),
     displaySubtotal: document.getElementById("displaySubtotal"),
     discountRow: document.getElementById("discountRow"),
@@ -63,7 +70,11 @@
     displayGst: document.getElementById("displayGst"),
     displayTotal: document.getElementById("displayTotal"),
     qrContainer: document.getElementById("qrcode"),
+    saveQrBtn: document.getElementById("saveQrBtn"),
+    copyUpiBtn: document.getElementById("copyUpiBtn"),
+    copyUpiLabel: document.getElementById("copyUpiLabel"),
     payUpiBtn: document.getElementById("payUpiBtn"),
+    supportNoteBlock: document.getElementById("supportNoteBlock"),
 
     // Passcode modal
     passkeyModal: document.getElementById("passkeyModal"),
@@ -74,20 +85,6 @@
     passkeyError: document.getElementById("passkeyError")
   };
 
-  // ===== SECTION SWITCHER (ONLY ONE ACTIVE AT A TIME) =====
-  function showCheckoutSection() {
-    el.adminSection.classList.add("hidden");
-    el.checkoutSection.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function showAdminSection() {
-    populateAdminForm();
-    el.checkoutSection.classList.add("hidden");
-    el.adminSection.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
   // ===== HELPERS =====
   function formatINR(value) {
     return "₹" + Number(value).toFixed(2);
@@ -95,6 +92,53 @@
 
   function round2(num) {
     return Math.round((num + Number.EPSILON) * 100) / 100;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function calculateTotals() {
+    const baseAmount = round2(
+      state.items.reduce((sum, item) => sum + Math.max(0, Number(item.amount) || 0), 0)
+    );
+
+    let discountAmount = 0;
+    if (state.discountType === "flat") {
+      discountAmount = Math.min(baseAmount, Math.max(0, Number(state.discountValue) || 0));
+    } else if (state.discountType === "percent") {
+      const pct = Math.min(100, Math.max(0, Number(state.discountValue) || 0));
+      discountAmount = round2((baseAmount * pct) / 100);
+    }
+
+    const totalPayable = round2(Math.max(0, baseAmount - discountAmount));
+    const taxableValue = round2(totalPayable / (1 + GST_RATE));
+    const gstAmount = round2(totalPayable - taxableValue);
+
+    return { baseAmount, discountAmount, totalPayable, taxableValue, gstAmount };
+  }
+
+  // ===== EXCLUSIVE SECTION SWITCHER =====
+  function showCheckoutSection() {
+    el.adminSection.classList.add("hidden");
+    el.logoutAdminBtn.classList.add("hidden");
+    el.checkoutSection.classList.remove("hidden");
+    el.siteFooter.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showAdminSection() {
+    populateAdminForm();
+    el.checkoutSection.classList.add("hidden");
+    el.siteFooter.classList.add("hidden");
+    el.adminSection.classList.remove("hidden");
+    el.logoutAdminBtn.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // ===== LOAD STATE FROM URL QUERY PARAMS =====
@@ -108,18 +152,41 @@
     if (params.has("date") && params.get("date").trim()) {
       state.date = params.get("date").trim();
     }
-    if (params.has("i1") && params.get("i1").trim()) {
-      state.item1Name = params.get("i1").trim();
+    if (params.has("bn")) {
+      state.buyerName = params.get("bn").trim();
     }
-    if (params.has("i2") && params.get("i2").trim()) {
-      state.item2Name = params.get("i2").trim();
+    if (params.has("bb")) {
+      state.buyerBio = params.get("bb").trim();
     }
-    if (params.has("amt")) {
-      const parsedAmt = parseFloat(params.get("amt"));
-      if (!Number.isNaN(parsedAmt) && parsedAmt > 0) {
-        state.amount = parsedAmt;
+    if (params.has("note")) {
+      state.showNote = params.get("note") !== "0";
+    }
+
+    // Dynamic items JSON format: ?items=[["Name","Desc",300],...]
+    if (params.has("items")) {
+      try {
+        const parsed = JSON.parse(params.get("items"));
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          state.items = parsed.map((row) => ({
+            name: String(row[0] || "Item"),
+            desc: String(row[1] || ""),
+            amount: Math.max(0, parseFloat(row[2]) || 0)
+          }));
+        }
+      } catch {
+        // Fallback to defaults if malformed
       }
+    } else if (params.has("amt") || params.has("i1") || params.has("i2")) {
+      // Backward compatibility with legacy ?i1=...&i2=...&amt=... links
+      const amt = Math.max(0, parseFloat(params.get("amt")) || 500);
+      const a1 = round2(amt * 0.6);
+      const a2 = round2(amt - a1);
+      state.items = [
+        { name: params.get("i1") || "Website Design & Temporary Hosting", desc: "", amount: a1 },
+        { name: params.get("i2") || "PDF Edit with Static QR Code", desc: "", amount: a2 }
+      ];
     }
+
     if (params.has("dtype")) {
       const dt = params.get("dtype").toLowerCase();
       if (dt === "flat" || dt === "percent" || dt === "none") {
@@ -141,9 +208,13 @@
 
     params.set("id", state.orderId.replace(/^#/, ""));
     params.set("date", state.date);
-    params.set("amt", state.amount.toFixed(2));
-    params.set("i1", state.item1Name);
-    params.set("i2", state.item2Name);
+    params.set("bn", state.buyerName);
+    params.set("bb", state.buyerBio);
+    params.set(
+      "items",
+      JSON.stringify(state.items.map((i) => [i.name, i.desc, round2(i.amount)]))
+    );
+    params.set("note", state.showNote ? "1" : "0");
 
     if (state.discountType !== "none" && state.discountValue > 0) {
       params.set("dtype", state.discountType);
@@ -154,32 +225,39 @@
     return url.toString();
   }
 
-  // ===== RENDER CHECKOUT & QR =====
+  // ===== RENDER CHECKOUT & STYLED MONOCHROME QR =====
   function renderInvoice() {
-    const baseAmount = Math.max(0, Number(state.amount) || 0);
-    let discountAmount = 0;
+    const { baseAmount, discountAmount, totalPayable, taxableValue, gstAmount } = calculateTotals();
 
-    if (state.discountType === "flat") {
-      discountAmount = Math.min(baseAmount, Math.max(0, Number(state.discountValue) || 0));
-    } else if (state.discountType === "percent") {
-      const pct = Math.min(100, Math.max(0, Number(state.discountValue) || 0));
-      discountAmount = round2((baseAmount * pct) / 100);
-    }
-
-    const totalPayable = round2(Math.max(0, baseAmount - discountAmount));
-    const taxableValue = round2(totalPayable / (1 + GST_RATE));
-    const gstAmount = round2(totalPayable - taxableValue);
-
-    const item1Price = round2(taxableValue * ITEM1_RATIO);
-    const item2Price = round2(taxableValue - item1Price);
-
-    // Update UI text
     el.displayDate.textContent = state.date;
     el.displayOrderId.textContent = state.orderId;
-    el.displayItem1Name.textContent = state.item1Name;
-    el.displayItem2Name.textContent = state.item2Name;
-    el.displayItem1Price.textContent = formatINR(item1Price);
-    el.displayItem2Price.textContent = formatINR(item2Price);
+
+    // Billed To
+    if (state.buyerName || state.buyerBio) {
+      el.billedToBlock.classList.remove("hidden");
+      const lines = [];
+      if (state.buyerName) lines.push(`<strong>${escapeHtml(state.buyerName)}</strong>`);
+      if (state.buyerBio) lines.push(escapeHtml(state.buyerBio));
+      el.displayBilledTo.innerHTML = lines.join("<br />");
+    } else {
+      el.billedToBlock.classList.add("hidden");
+    }
+
+    // Dynamic Items
+    el.checkoutItemsList.innerHTML = state.items
+      .map(
+        (item) => `
+        <div class="item-row">
+          <div class="item-info">
+            <span class="item-name">${escapeHtml(item.name)}</span>
+            ${item.desc ? `<span class="item-desc">${escapeHtml(item.desc)}</span>` : ""}
+          </div>
+          <span class="item-price">${formatINR(item.amount)}</span>
+        </div>`
+      )
+      .join("");
+
+    // Summary
     el.displayTaxable.textContent = formatINR(taxableValue);
     el.displayGst.textContent = formatINR(gstAmount);
     el.displayTotal.textContent = formatINR(totalPayable);
@@ -198,7 +276,14 @@
       el.discountRow.classList.add("hidden");
     }
 
-    // Build direct UPI link
+    // Support Note toggle
+    if (state.showNote) {
+      el.supportNoteBlock.classList.remove("hidden");
+    } else {
+      el.supportNoteBlock.classList.add("hidden");
+    }
+
+    // Direct UPI intent link
     const cleanRef = state.orderId.replace(/[^a-zA-Z0-9_-]/g, "");
     const upiParams = new URLSearchParams({
       pa: MERCHANT_UPI_ID,
@@ -209,34 +294,104 @@
       cu: "INR"
     });
     const upiUrl = `upi://pay?${upiParams.toString()}`;
-
     el.payUpiBtn.href = upiUrl;
-    el.payUpiBtn.innerHTML = `Pay ${formatINR(totalPayable)} via UPI &rarr;`;
 
-    // Render Level-H QR Code
-    el.qrContainer.innerHTML = "";
-    if (typeof QRCode !== "undefined") {
-      new QRCode(el.qrContainer, {
-        text: upiUrl,
-        width: 220,
-        height: 220,
-        colorDark: "#06151E",
-        colorLight: "#FFFFFF",
-        correctLevel: QRCode.CorrectLevel.H
-      });
+    // Monochrome Styled QR Code (Circular dots + rounded frames + centre astronaut)
+    if (typeof QRCodeStyling !== "undefined") {
+      const qrConfig = {
+        width: 224,
+        height: 224,
+        type: "canvas",
+        data: upiUrl,
+        margin: 4,
+        image: "astronaut.png",
+        qrOptions: {
+          errorCorrectionLevel: "H"
+        },
+        imageOptions: {
+          hideBackgroundDots: true,
+          imageSize: 0.32,
+          margin: 6,
+          crossOrigin: "anonymous"
+        },
+        dotsOptions: {
+          color: "#06151E",
+          type: "dots"
+        },
+        cornersSquareOptions: {
+          color: "#06151E",
+          type: "extra-rounded"
+        },
+        cornersDotOptions: {
+          color: "#545A5B",
+          type: "dot"
+        },
+        backgroundOptions: {
+          color: "#FFFFFF"
+        }
+      };
+
+      if (!qrCodeInstance) {
+        el.qrContainer.innerHTML = "";
+        qrCodeInstance = new QRCodeStyling(qrConfig);
+        qrCodeInstance.append(el.qrContainer);
+      } else {
+        qrCodeInstance.update(qrConfig);
+      }
     }
   }
 
-  // ===== ADMIN FORM SYNC =====
+  // ===== ADMIN DYNAMIC ITEMS UI =====
+  function createAdminItemRow(item = { name: "", desc: "", amount: "" }) {
+    const row = document.createElement("div");
+    row.className = "admin-item-row";
+    row.innerHTML = `
+      <div class="admin-item-inputs">
+        <input type="text" class="admin-item-name-input" placeholder="Item name" value="${escapeHtml(item.name)}" />
+        <input type="text" class="admin-item-desc-input" placeholder="Short description (optional)" value="${escapeHtml(item.desc || "")}" />
+      </div>
+      <input type="number" class="admin-item-amt-input" placeholder="₹0" min="0" step="0.01" value="${item.amount !== "" ? item.amount : ""}" />
+      <button type="button" class="btn-remove-item" aria-label="Remove item">&times;</button>
+    `;
+
+    row.querySelector(".btn-remove-item").addEventListener("click", () => {
+      if (el.adminItemsList.children.length > 1) {
+        row.remove();
+      } else {
+        row.querySelector(".admin-item-name-input").value = "";
+        row.querySelector(".admin-item-desc-input").value = "";
+        row.querySelector(".admin-item-amt-input").value = "";
+      }
+    });
+
+    el.adminItemsList.appendChild(row);
+  }
+
   function populateAdminForm() {
     el.cfgOrderId.value = state.orderId;
     el.cfgDate.value = state.date;
-    el.cfgItem1.value = state.item1Name;
-    el.cfgItem2.value = state.item2Name;
-    el.cfgAmount.value = state.amount;
+    el.cfgBuyerName.value = state.buyerName;
+    el.cfgBuyerBio.value = state.buyerBio;
     el.cfgDiscountType.value = state.discountType;
     el.cfgDiscountValue.value = state.discountValue;
+    el.cfgShowNote.checked = state.showNote;
+
+    el.adminItemsList.innerHTML = "";
+    state.items.forEach((item) => createAdminItemRow(item));
     toggleDiscountField();
+  }
+
+  function readAdminItems() {
+    const rows = Array.from(el.adminItemsList.querySelectorAll(".admin-item-row"));
+    const parsed = rows
+      .map((row) => ({
+        name: row.querySelector(".admin-item-name-input").value.trim(),
+        desc: row.querySelector(".admin-item-desc-input").value.trim(),
+        amount: Math.max(0, parseFloat(row.querySelector(".admin-item-amt-input").value) || 0)
+      }))
+      .filter((item) => item.name.length > 0 || item.amount > 0);
+
+    return parsed.length > 0 ? parsed : [{ name: "Service Charge", desc: "", amount: 0 }];
   }
 
   function applyFormValuesToState() {
@@ -245,31 +400,46 @@
       state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
     }
     state.date = el.cfgDate.value.trim() || getTodayFormatted();
-    state.item1Name = el.cfgItem1.value.trim() || state.item1Name;
-    state.item2Name = el.cfgItem2.value.trim() || state.item2Name;
-
-    const newAmt = parseFloat(el.cfgAmount.value);
-    if (!Number.isNaN(newAmt) && newAmt > 0) {
-      state.amount = newAmt;
-    }
-
+    state.buyerName = el.cfgBuyerName.value.trim();
+    state.buyerBio = el.cfgBuyerBio.value.trim();
+    state.items = readAdminItems();
     state.discountType = el.cfgDiscountType.value;
     state.discountValue =
       state.discountType === "none" ? 0 : Math.max(0, parseFloat(el.cfgDiscountValue.value) || 0);
+    state.showNote = el.cfgShowNote.checked;
 
     renderInvoice();
     window.history.replaceState({}, "", buildShareableUrl());
   }
 
   function toggleDiscountField() {
-    if (el.cfgDiscountType.value === "none") {
-      el.discountValueWrap.classList.add("hidden");
-    } else {
-      el.discountValueWrap.classList.remove("hidden");
-    }
+    const isNone = el.cfgDiscountType.value === "none";
+    el.discountValueWrap.style.visibility = isNone ? "hidden" : "visible";
+    el.cfgDiscountValue.disabled = isNone;
   }
 
   el.cfgDiscountType.addEventListener("change", toggleDiscountField);
+  el.addItemBtn.addEventListener("click", () => createAdminItemRow());
+
+  // ===== SAVE QR & COPY UPI =====
+  el.saveQrBtn.addEventListener("click", () => {
+    if (qrCodeInstance) {
+      const cleanName = state.orderId.replace(/[^a-zA-Z0-9_-]/g, "") || "fintech-qr";
+      qrCodeInstance.download({ name: `FinTech_${cleanName}`, extension: "png" });
+    }
+  });
+
+  el.copyUpiBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(MERCHANT_UPI_ID);
+      el.copyUpiLabel.textContent = "Copied";
+    } catch {
+      window.prompt("Copy UPI ID:", MERCHANT_UPI_ID);
+    }
+    setTimeout(() => {
+      el.copyUpiLabel.textContent = "Copy";
+    }, 1600);
+  });
 
   // ===== TRIPLE-TAP HEADER TO OPEN PASSCODE POP-UP =====
   let tapCount = 0;
@@ -297,7 +467,6 @@
     el.passkeyError.classList.add("hidden");
     el.passkeyInputGroup.classList.remove("shake");
     el.passkeyModal.classList.remove("hidden");
-    setTimeout(() => el.passkeyInput.focus(), 60);
   }
 
   function closePasskeyModal() {
@@ -335,14 +504,14 @@
     }
   });
 
-  // ===== ADMIN FORM SUBMIT & ACTIONS =====
+  // ===== ADMIN FORM SUBMIT & SHARE ACTIONS =====
   el.adminForm.addEventListener("submit", (e) => {
     e.preventDefault();
     applyFormValuesToState();
     showCheckoutSection();
   });
 
-  el.lockAdminBtn.addEventListener("click", showCheckoutSection);
+  el.logoutAdminBtn.addEventListener("click", showCheckoutSection);
 
   el.copyShareLinkBtn.addEventListener("click", async () => {
     applyFormValuesToState();
@@ -357,6 +526,15 @@
     setTimeout(() => {
       el.copyShareLinkBtn.textContent = "Copy Shareable Link";
     }, 1800);
+  });
+
+  el.shareWhatsappBtn.addEventListener("click", () => {
+    applyFormValuesToState();
+    const shareUrl = buildShareableUrl();
+    const { totalPayable } = calculateTotals();
+    const greeting = state.buyerName ? `Hi ${state.buyerName}, ` : "Hi, ";
+    const message = `${greeting}here is your invoice (${state.orderId}) for ${formatINR(totalPayable)}:\n${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   });
 
   // ===== INITIALIZE =====
