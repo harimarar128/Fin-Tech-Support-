@@ -6,12 +6,20 @@
   const MERCHANT_NAME = "M/s Fin Tech Support LLP.";
   const MERCHANT_UPI_ID = "BHARATPE2L0U0P9U3U75646@unitype";
   const GST_RATE = 0.18;
-  const ITEM1_RATIO = 0.6; // Internal 60/40 split (hidden from customer UI)
+  const ITEM1_RATIO = 0.6; // Internal 60/40 split
+
+  // ===== AUTO CURRENT DATE (DD MMM YYYY) =====
+  function getTodayFormatted() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, "0");
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${day} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
 
   // ===== DEFAULT INVOICE STATE =====
   const state = {
     orderId: "#ORD_PDF1205",
-    date: "28 Nov 2026",
+    date: getTodayFormatted(),
     item1Name: "Website Design & Temporary Hosting",
     item2Name: "PDF Edit with Static QR Code",
     amount: 500.0,
@@ -22,12 +30,14 @@
   // ===== DOM ELEMENTS =====
   const el = {
     adminTrigger: document.getElementById("adminTrigger"),
-    adminPanel: document.getElementById("adminPanel"),
+    adminSection: document.getElementById("adminSection"),
+    checkoutSection: document.getElementById("checkoutSection"),
+    adminForm: document.getElementById("adminForm"),
     lockAdminBtn: document.getElementById("lockAdminBtn"),
     applySettingsBtn: document.getElementById("applySettingsBtn"),
     copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
 
-    // Admin inputs
+    // Admin form inputs
     cfgOrderId: document.getElementById("cfgOrderId"),
     cfgDate: document.getElementById("cfgDate"),
     cfgItem1: document.getElementById("cfgItem1"),
@@ -37,7 +47,7 @@
     cfgDiscountValue: document.getElementById("cfgDiscountValue"),
     discountValueWrap: document.getElementById("discountValueWrap"),
 
-    // Customer display
+    // Checkout display
     displayDate: document.getElementById("displayDate"),
     displayOrderId: document.getElementById("displayOrderId"),
     displayItem1Name: document.getElementById("displayItem1Name"),
@@ -63,6 +73,20 @@
     passkeyInput: document.getElementById("passkeyInput"),
     passkeyError: document.getElementById("passkeyError")
   };
+
+  // ===== SECTION SWITCHER (ONLY ONE ACTIVE AT A TIME) =====
+  function showCheckoutSection() {
+    el.adminSection.classList.add("hidden");
+    el.checkoutSection.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showAdminSection() {
+    populateAdminForm();
+    el.checkoutSection.classList.add("hidden");
+    el.adminSection.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   // ===== HELPERS =====
   function formatINR(value) {
@@ -130,7 +154,7 @@
     return url.toString();
   }
 
-  // ===== RENDER INVOICE & QR =====
+  // ===== RENDER CHECKOUT & QR =====
   function renderInvoice() {
     const baseAmount = Math.max(0, Number(state.amount) || 0);
     let discountAmount = 0;
@@ -215,6 +239,28 @@
     toggleDiscountField();
   }
 
+  function applyFormValuesToState() {
+    const rawId = el.cfgOrderId.value.trim();
+    if (rawId) {
+      state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
+    }
+    state.date = el.cfgDate.value.trim() || getTodayFormatted();
+    state.item1Name = el.cfgItem1.value.trim() || state.item1Name;
+    state.item2Name = el.cfgItem2.value.trim() || state.item2Name;
+
+    const newAmt = parseFloat(el.cfgAmount.value);
+    if (!Number.isNaN(newAmt) && newAmt > 0) {
+      state.amount = newAmt;
+    }
+
+    state.discountType = el.cfgDiscountType.value;
+    state.discountValue =
+      state.discountType === "none" ? 0 : Math.max(0, parseFloat(el.cfgDiscountValue.value) || 0);
+
+    renderInvoice();
+    window.history.replaceState({}, "", buildShareableUrl());
+  }
+
   function toggleDiscountField() {
     if (el.cfgDiscountType.value === "none") {
       el.discountValueWrap.classList.add("hidden");
@@ -235,7 +281,7 @@
 
     if (tapCount >= 3) {
       tapCount = 0;
-      if (el.adminPanel.classList.contains("hidden")) {
+      if (el.adminSection.classList.contains("hidden")) {
         openPasskeyModal();
       }
       return;
@@ -279,53 +325,27 @@
 
     if (entered === ADMIN_PASSCODE) {
       closePasskeyModal();
-      populateAdminForm();
-      el.adminPanel.classList.remove("hidden");
-      el.adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      showAdminSection();
     } else {
       el.passkeyError.classList.remove("hidden");
       el.passkeyInputGroup.classList.remove("shake");
-      void el.passkeyInputGroup.offsetWidth; // restart animation
+      void el.passkeyInputGroup.offsetWidth;
       el.passkeyInputGroup.classList.add("shake");
       el.passkeyInput.select();
     }
   });
 
-  // ===== INLINE ADMIN ACTIONS =====
-  el.lockAdminBtn.addEventListener("click", () => {
-    el.adminPanel.classList.add("hidden");
+  // ===== ADMIN FORM SUBMIT & ACTIONS =====
+  el.adminForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    applyFormValuesToState();
+    showCheckoutSection();
   });
 
-  el.applySettingsBtn.addEventListener("click", () => {
-    const rawId = el.cfgOrderId.value.trim();
-    if (rawId) {
-      state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
-    }
-    state.date = el.cfgDate.value.trim() || state.date;
-    state.item1Name = el.cfgItem1.value.trim() || state.item1Name;
-    state.item2Name = el.cfgItem2.value.trim() || state.item2Name;
-
-    const newAmt = parseFloat(el.cfgAmount.value);
-    if (!Number.isNaN(newAmt) && newAmt > 0) {
-      state.amount = newAmt;
-    }
-
-    state.discountType = el.cfgDiscountType.value;
-    state.discountValue =
-      state.discountType === "none" ? 0 : Math.max(0, parseFloat(el.cfgDiscountValue.value) || 0);
-
-    renderInvoice();
-
-    // Sync current browser URL without reloading
-    window.history.replaceState({}, "", buildShareableUrl());
-
-    el.applySettingsBtn.textContent = "Updated ✓";
-    setTimeout(() => {
-      el.applySettingsBtn.textContent = "Apply Changes";
-    }, 1500);
-  });
+  el.lockAdminBtn.addEventListener("click", showCheckoutSection);
 
   el.copyShareLinkBtn.addEventListener("click", async () => {
+    applyFormValuesToState();
     const shareUrl = buildShareableUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
