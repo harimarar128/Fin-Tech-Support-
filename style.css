@@ -456,7 +456,7 @@ body {
 /* Summary Card */
 .summary-card {
   border: 1px solid var(--c-silver);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 16px 18px;
   margin-bottom: 28px;
   background-color: var(--c-white);
@@ -522,7 +522,7 @@ body {
   padding: 14px;
   background-color: var(--c-white);
   border: 1px solid var(--c-silver);
-  border-radius: 16px;
+  border-radius: 0;
   margin-bottom: 10px;
 }
 
@@ -858,7 +858,7 @@ body {
 .auth-card {
   position: relative;
   background-color: var(--c-white);
-  border-radius: 26px;
+  border-radius: 0;
   padding: 86px 24px 58px;
   overflow: hidden;
   box-shadow: 0 24px 48px rgba(6, 21, 30, 0.35);
@@ -1044,7 +1044,7 @@ body {
   align-items: center;
   padding: 22px 16px 18px;
   border: 1px solid var(--c-silver);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--c-white);
 }
 
@@ -1067,7 +1067,7 @@ body {
 .merchant-title-row {
   padding: 5px 10px;
   margin-bottom: 7px;
-  border-radius: 5px;
+  border-radius: 0;
   background: rgba(214, 214, 214, 0.32);
 }
 
@@ -1112,7 +1112,7 @@ body {
 html body *,
 html body *::before,
 html body *::after {
-  border-radius: 0 !important;
+  border-radius: 0;
 }
 
 .checkout-section .payment-section {
