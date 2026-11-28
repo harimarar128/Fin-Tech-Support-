@@ -48,7 +48,7 @@ body {
   padding: 24px 22px 10px;
 }
 
-/* ===== 1. BRAND HEADER ===== */
+/* ===== BRAND HEADER (LARGER LOGO) ===== */
 .brand-header {
   display: inline-flex;
   align-items: center;
@@ -59,7 +59,7 @@ body {
 }
 
 .brand-logo {
-  height: 36px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -67,11 +67,11 @@ body {
 
 .brand-fallback {
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .brand-wordmark {
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 800;
   letter-spacing: -0.04em;
   color: var(--c-ink);
@@ -79,26 +79,25 @@ body {
 }
 
 .brand-astro-inline {
-  height: 32px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
 
-/* ===== 2. INLINE ADMIN PANEL ===== */
-.admin-panel {
-  border: 1px solid var(--c-silver);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 26px;
-  background-color: var(--c-white);
-  box-shadow: 0 6px 24px rgba(6, 21, 30, 0.06);
+/* ===== SECTION 1: BORDERLESS ADMIN FORM ===== */
+.admin-section {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  margin-bottom: 24px;
 }
 
-.admin-panel-top {
+.admin-section-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
 .admin-tag {
@@ -108,21 +107,21 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-muted);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .admin-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--c-ink);
 }
 
 .btn-lock {
-  background: transparent;
+  background: var(--c-white);
   border: 1px solid var(--c-silver);
-  border-radius: 8px;
-  padding: 6px 12px;
+  border-radius: 0;
+  padding: 8px 12px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -130,17 +129,21 @@ body {
   cursor: pointer;
 }
 
+.admin-form {
+  width: 100%;
+}
+
 .admin-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .field.full {
@@ -156,14 +159,16 @@ body {
 .field input,
 .field select {
   width: 100%;
-  padding: 10px 11px;
+  padding: 11px 12px;
   border: 1px solid var(--c-silver);
-  border-radius: 10px;
+  border-radius: 0;
   background-color: var(--c-white);
   color: var(--c-ink);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .field input:focus,
@@ -173,16 +178,17 @@ body {
 
 .admin-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
 }
 
 .btn-primary-sm,
 .btn-outline-sm {
-  padding: 11px 12px;
-  border-radius: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 0;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s ease;
@@ -205,7 +211,7 @@ body {
   opacity: 0.85;
 }
 
-/* ===== 3. INVOICE METADATA STRIP ===== */
+/* ===== SECTION 2: CHECKOUT VIEW ===== */
 .meta-row {
   display: flex;
   justify-content: space-between;
@@ -237,7 +243,7 @@ body {
   color: var(--c-ink);
 }
 
-/* ===== 4. ORDER ITEMS ===== */
+/* Items */
 .items-section {
   margin-bottom: 20px;
 }
@@ -274,7 +280,7 @@ body {
   white-space: nowrap;
 }
 
-/* ===== 5. SUMMARY CARD ===== */
+/* Summary Card */
 .summary-card {
   border: 1px solid var(--c-silver);
   border-radius: 14px;
@@ -319,7 +325,7 @@ body {
   color: var(--c-ink);
 }
 
-/* ===== 6. PAYMENT & QR BLOCK ===== */
+/* Payment & QR Block */
 .payment-section {
   display: flex;
   flex-direction: column;
@@ -329,11 +335,12 @@ body {
 }
 
 .bharatpe-wrap {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
+/* Larger BharatPe Logo */
 .bharatpe-logo {
-  height: 30px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -385,7 +392,7 @@ body {
 }
 
 .merchant-block {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .merchant-title-row {
@@ -415,23 +422,24 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* Smaller Unity & UPI Logos */
 .network-badges {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
 .badge-img {
-  height: 28px;
+  height: 21px;
   width: auto;
-  max-width: 112px;
+  max-width: 85px;
   object-fit: contain;
   display: block;
 }
 
-/* ===== 7. PAY ACTION BUTTON & SECURITY ===== */
+/* Pay Action Button (Sharp Corners) */
 .btn-pay {
   display: block;
   width: 100%;
@@ -442,7 +450,7 @@ body {
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 0;
   margin-bottom: 12px;
   transition: opacity 0.15s ease, transform 0.1s ease;
 }
@@ -461,7 +469,7 @@ body {
   color: var(--c-muted);
 }
 
-/* ===== 8. LEFT-ALIGNED MOON FOOTER ===== */
+/* ===== LEFT-ALIGNED MOON FOOTER ===== */
 .site-footer {
   width: 100%;
   margin-top: 26px;
@@ -508,7 +516,7 @@ body {
   margin-top: -6px;
 }
 
-/* ===== 9. PASSCODE GATE POP-UP ===== */
+/* ===== PASSCODE GATE POP-UP ===== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -526,7 +534,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 340px;
-  margin-top: 48px; /* Room for floating astronaut above card */
+  margin-top: 48px;
 }
 
 .auth-astronaut {
@@ -545,7 +553,7 @@ body {
   background-color: var(--c-white);
   border-radius: 26px;
   padding: 82px 24px 58px;
-  overflow: hidden; /* Clips bottom-right watermark cleanly */
+  overflow: hidden;
   box-shadow: 0 24px 48px rgba(6, 21, 30, 0.35);
 }
 
@@ -555,6 +563,7 @@ body {
   right: 18px;
   background: transparent;
   border: none;
+  border-radius: 0;
   padding: 6px;
   color: var(--c-slate);
   cursor: pointer;
@@ -598,13 +607,14 @@ body {
   max-width: 240px;
 }
 
+/* Sharp Corners on Modal Input & Button */
 .auth-input-group {
   display: flex;
   align-items: center;
   gap: 10px;
   background-color: rgba(214, 214, 214, 0.45);
   border: 1.5px solid transparent;
-  border-radius: 14px;
+  border-radius: 0;
   padding: 0 14px;
   height: 48px;
   margin-bottom: 14px;
@@ -628,6 +638,7 @@ body {
 .auth-input-group input {
   width: 100%;
   border: none;
+  border-radius: 0;
   background: transparent;
   font-family: inherit;
   font-size: 14.5px;
@@ -653,7 +664,7 @@ body {
   background-color: var(--c-ink);
   color: var(--c-white);
   border: none;
-  border-radius: 14px;
+  border-radius: 0;
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -688,5 +699,5 @@ body {
   25% { transform: translateX(-6px); }
   50% { transform: translateX(6px); }
   75% { transform: translateX(-4px); }
-  }
+    }
   
