@@ -1006,3 +1006,104 @@ body {
   75% { transform: translateX(-4px); }
   }
   
+
+
+/* ===== CHECKOUT SECTION RHYTHM & GROUPING ===== */
+.checkout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.invoice-section {
+  padding-bottom: 24px;
+}
+
+.summary-card {
+  margin-bottom: 0;
+}
+
+.payment-section,
+.action-section,
+.support-note-block {
+  width: 100%;
+  border-top: 1px solid var(--c-silver);
+  padding-top: 24px;
+}
+
+.payment-section {
+  display: block;
+  margin: 0;
+  text-align: center;
+}
+
+.payment-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px 18px;
+  border: 1px solid var(--c-silver);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.payment-card .bharatpe-wrap {
+  margin-bottom: 18px;
+}
+
+.payment-card .qr-card {
+  margin-bottom: 8px;
+}
+
+.payment-card .save-qr-btn {
+  margin: 0 0 18px;
+}
+
+.payment-card .merchant-block {
+  margin-bottom: 16px;
+}
+
+.merchant-title-row {
+  padding: 5px 10px;
+  margin-bottom: 7px;
+  border-radius: 5px;
+  background: rgba(214, 214, 214, 0.32);
+}
+
+.payment-card .network-badges {
+  margin-bottom: 0;
+}
+
+.action-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  padding-bottom: 24px;
+}
+
+.action-section .btn-pay {
+  margin-bottom: 12px;
+}
+
+.support-note-block {
+  margin: 0;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 360px) {
+  .payment-card {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .upi-handle-row {
+    gap: 5px;
+  }
+
+  .upi-handle {
+    font-size: 11.5px;
+  }
+}
