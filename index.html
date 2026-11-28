@@ -6,7 +6,7 @@
   <title>Checkout — M/s Fin Tech Support LLP.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="script.js" defer></script>
@@ -16,12 +16,8 @@
     <!-- Header -->
     <header class="site-header">
       <a href="#top" class="brand-mark" aria-label="fintech home">
-        <img src="logo.png" alt="fintech astronaut logo" class="header-logo" />
+        <img src="assets/logo.png" alt="fintech astronaut logo" class="header-logo" />
       </a>
-      <span class="status-pill" aria-label="UPI Ready">
-        <span class="status-dot"></span>
-        <span>UPI Ready</span>
-      </span>
     </header>
 
     <main class="checkout-main" id="top">
@@ -37,22 +33,16 @@
         </div>
       </section>
 
-      <!-- Divider-Based Line Items (60 / 40 Split) -->
+      <!-- Divider-Based Line Items -->
       <section class="items-section" aria-label="Order items">
         <h2 class="section-heading">Order Items</h2>
         <ul class="item-list">
           <li class="item-row">
-            <div class="item-info">
-              <span class="item-title">Website Design &amp; Temporary Hosting</span>
-              <span class="item-split">60% allocation</span>
-            </div>
+            <span class="item-title">Website Design &amp; Temporary Hosting</span>
             <span class="item-price" id="item1Price">₹254.24</span>
           </li>
           <li class="item-row">
-            <div class="item-info">
-              <span class="item-title">PDF Edit with Static QR Code</span>
-              <span class="item-split">40% allocation</span>
-            </div>
+            <span class="item-title">PDF Edit with Static QR Code</span>
             <span class="item-price" id="item2Price">₹169.49</span>
           </li>
         </ul>
@@ -92,7 +82,7 @@
         <div class="qr-stage">
           <div id="qrCodeBox" class="qr-box" aria-label="Scan UPI QR code"></div>
           <div class="qr-center-badge" aria-hidden="true">
-            <img src="logo.png" alt="" class="qr-astronaut-img" />
+            <img src="assets/astronaut.png" alt="" class="qr-astronaut-img" />
           </div>
         </div>
 
@@ -101,7 +91,7 @@
             <span>M/s Fin Tech Support LLP.</span>
             <svg class="verified-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <circle cx="10" cy="10" r="9" fill="currentColor" />
-              <path d="M6.3 10.3l2.4 2.4 5-5.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6.3 10.3l2.4 2.4 5-5.2" fill="none" stroke="#FBF7F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </p>
           <p class="masked-upi" id="maskedUpiDisplay">BHARATPE••••••••5646@unitype</p>
@@ -136,14 +126,9 @@
       <div class="moon-scrim" aria-hidden="true"></div>
 
       <div class="footer-content">
-        <div class="support-row">
-          <a id="whatsappSupportLink" href="https://wa.me/919143374502" target="_blank" rel="noopener noreferrer" class="trouble-link">
-            <span>Having trouble?</span>
-            <span class="masked-phone">+91 91433 •••02</span>
-          </a>
-        </div>
+        <a id="whatsappSupportLink" href="https://wa.me/919143374502" target="_blank" rel="noopener noreferrer" class="trouble-link">Having trouble ?</a>
 
-        <p class="copyright-line" id="adminTrigger" title="Double-tap or triple-tap to open controls">
+        <p class="copyright-line" id="adminTrigger" title="Tap 3 times to open controls">
           © 2026 Fin Tech Support LLP. All rights reserved.
         </p>
 
@@ -161,7 +146,7 @@
 
       <div class="modal-top-stage">
         <span class="modal-watermark" aria-hidden="true">fintech</span>
-        <img src="logo.png" alt="" class="modal-astronaut" />
+        <img src="assets/astronaut.png" alt="" class="modal-astronaut" />
       </div>
 
       <!-- State 1: Passcode Gate -->
@@ -230,5 +215,5 @@
     </div>
   </div>
 </body>
-                  </html>
-  
+            </html>
+            
