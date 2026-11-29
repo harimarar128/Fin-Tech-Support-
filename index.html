@@ -173,17 +173,17 @@
         <!-- SECTION 3: PAYMENT -->
         <div class="payment-section">
           <div class="payment-card" id="paymentCard">
-            <button type="button" class="save-qr-btn" id="saveQrBtn" aria-label="Download payment card" title="Download payment card">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
+            <div class="payment-card-wordmark" aria-hidden="true">fintech.</div>
+
+            <button type="button" class="save-qr-btn" id="saveQrBtn" aria-label="Share or save payment card" title="Share or save payment card">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3h7v7"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
               </svg>
             </button>
 
-            <div class="bharatpe-wrap">
-              <img src="bharatpe.png" alt="BharatPe" class="bharatpe-logo" onerror="this.style.display='none'" />
-            </div>
+            <img src="astronaut.png" alt="" class="payment-card-astronaut" crossorigin="anonymous" />
 
             <div class="qr-card">
               <div id="qrcode" class="qr-box"></div>
@@ -202,7 +202,7 @@
               <div class="upi-handle-row">
                 <span class="upi-handle">BHARATPE••••••••5646@unitype</span>
                 <button type="button" class="copy-upi-btn" id="copyUpiBtn" aria-label="Copy UPI ID" title="Copy UPI ID">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
@@ -212,13 +212,14 @@
             </div>
 
             <div class="network-badges">
-              <img src="unity-bank.png" alt="Unity Small Finance Bank" class="badge-img" onerror="this.style.display='none'" />
-              <img src="upi.png" alt="UPI" class="badge-img" onerror="this.style.display='none'" />
+              <img src="unity-bank.png" alt="Unity Small Finance Bank" class="badge-img" />
+              <img src="upi.png" alt="UPI" class="badge-img" />
+              <img src="bharatpe.png" alt="BharatPe" class="badge-img" />
             </div>
           </div>
         </div>
 
-        <!-- SECTION 4: PAYMENT ACTION -->
+<!-- SECTION 4: PAYMENT ACTION -->
         <div class="action-section">
           <a href="#" id="payUpiBtn" class="btn-pay">Pay now</a>
           <div class="secured-line">

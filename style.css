@@ -1325,3 +1325,215 @@ html body *::after {
     font-size: 11px;
   }
 }
+
+
+/* ===== FINTECH PAYMENT CARD — DARK / CONTOUR ARTWORK ===== */
+.checkout-section .payment-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 620px;
+  padding: 26px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid #D6D6D6;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  background-image: url("payment-card-bg.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  box-shadow: 0 6px 20px rgba(6, 21, 30, 0.07);
+}
+
+.payment-card-wordmark {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  z-index: 3;
+  color: #FFFFFF;
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.payment-card .save-qr-btn {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: #FFFFFF;
+  background: transparent;
+}
+
+.payment-card-astronaut {
+  position: absolute;
+  top: 76px;
+  right: 54px;
+  z-index: 3;
+  width: 104px;
+  height: 116px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.payment-card .qr-card {
+  position: relative;
+  z-index: 4;
+  width: min(248px, 88%);
+  margin: 132px 0 18px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: #FFFFFF;
+}
+
+.payment-card .qr-box {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.payment-card .qr-box canvas,
+.payment-card .qr-box svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.payment-card .merchant-block {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.payment-card .merchant-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent;
+}
+
+.payment-card .merchant-name {
+  color: #06151E;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.payment-card .upi-handle-row {
+  width: min(310px, 100%);
+  min-height: 38px;
+  margin: 0 auto;
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #06151E;
+}
+
+.payment-card .upi-handle {
+  min-width: 0;
+  color: #FFFFFF;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.payment-card .copy-upi-btn {
+  flex: 0 0 auto;
+  color: #FFFFFF;
+  border: 0;
+  padding: 5px;
+  background: transparent;
+}
+
+.payment-card .copy-upi-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.payment-card #copyUpiLabel {
+  display: none;
+}
+
+.payment-card .network-badges {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: 0;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.payment-card .badge-img {
+  height: 24px;
+  max-width: 92px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 380px) {
+  .checkout-section .payment-card {
+    min-height: 590px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .payment-card-astronaut {
+    right: 34px;
+    width: 92px;
+    height: 106px;
+  }
+
+  .payment-card .qr-card {
+    width: min(232px, 90%);
+    margin-top: 126px;
+  }
+
+  .payment-card .upi-handle {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 600px) {
+  .checkout-section .payment-card {
+    min-height: 660px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .payment-card .qr-card {
+    width: 270px;
+  }
+
+  .payment-card-astronaut {
+    right: calc(50% - 150px);
+  }
+}
