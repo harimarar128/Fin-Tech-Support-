@@ -145,6 +145,16 @@
     return "₹" + Number(value).toFixed(2);
   }
 
+  function maskUpiId(value) {
+    const upi = String(value || "");
+    const at = upi.lastIndexOf("@");
+    if (at <= 0) return upi;
+    const handle = upi.slice(0, at);
+    const domain = upi.slice(at);
+    if (handle.length <= 15) return upi;
+    return `${handle.slice(0, 10)}*****${handle.slice(-5)}${domain}`;
+  }
+
   function round2(num) {
     return Math.round((num + Number.EPSILON) * 100) / 100;
   }
@@ -354,7 +364,7 @@
     const merchantNameNode = document.querySelector(".payment-card .merchant-name");
     const upiHandleNode = document.querySelector(".payment-card .upi-handle");
     if (merchantNameNode) merchantNameNode.textContent = appSettings.profile.businessName || "Fin Tech Support LLP";
-    if (upiHandleNode) upiHandleNode.textContent = appSettings.payment.upiId || "";
+    if (upiHandleNode) upiHandleNode.textContent = maskUpiId(appSettings.payment.upiId || "");
     el.displayDisclaimerText.textContent = state.disclaimerText;
     if (state.showDisclaimer && state.disclaimerText.trim()) {
       el.invoiceDisclaimerBlock.classList.remove("hidden");
