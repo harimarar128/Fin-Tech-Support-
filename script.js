@@ -660,6 +660,16 @@
 
   // ===== INITIALIZE =====
   loadAppSettings().then(() => {
+    // A new invoice starts with the defaults from settings.json.
+    // Query-string values, when present, remain per-invoice overrides.
+    const invoiceDefaults = appSettings.invoiceDefaults || {};
+    if (typeof invoiceDefaults.disclaimerText === "string") {
+      state.disclaimerText = invoiceDefaults.disclaimerText;
+    }
+    if (typeof invoiceDefaults.showDisclaimer === "boolean") {
+      state.showDisclaimer = invoiceDefaults.showDisclaimer;
+    }
+
     loadFromQueryParams();
     renderInvoice();
   });
