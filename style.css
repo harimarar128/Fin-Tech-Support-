@@ -2118,3 +2118,59 @@ body.admin-mode .invoice-header-title { display: none; }
   .payment-card .upi-handle-row { margin-top: 2.6%; }
   .payment-card .upi-handle { font-size: 12px; }
 }
+
+/* ===== THANK-YOU MESSAGE + COMPACT FOOTER REFINEMENT ===== */
+.support-note-block {
+  padding: 6px 0 8px;
+}
+
+.support-note-title {
+  margin: 0 0 10px;
+  color: #6B8198;
+  opacity: 1;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+}
+
+.support-note-rule {
+  width: 140px;
+  height: 2.5px;
+  margin-bottom: 12px;
+  background-color: #6B8198;
+}
+
+.support-note-body {
+  color: #858F9E;
+  font-size: 16.5px;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.footer-inner {
+  padding-top: 8px;
+}
+
+.footer-address {
+  margin-bottom: 9px;
+}
+
+.footer-visual-stage {
+  min-height: 120px;
+}
+
+.footer-astro-img {
+  height: 100px;
+  bottom: 6px;
+}
+
+.footer-moon-bg {
+  height: 120px;
+}
+
+@media (min-width: 768px) {
+  .footer-visual-stage { min-height: 130px; }
+  .footer-astro-img { height: 112px; }
+  .footer-moon-bg { height: 130px; }
+}
