@@ -310,21 +310,21 @@
         },
         imageOptions: {
           hideBackgroundDots: true,
-          imageSize: 0.32,
-          margin: 6,
+          imageSize: 0.25,
+          margin: 5,
           crossOrigin: "anonymous"
         },
         dotsOptions: {
-          color: "#06151E",
-          type: "dots"
+          color: "#102E4A",
+          type: "rounded"
         },
         cornersSquareOptions: {
-          color: "#06151E",
+          color: "#20A58A",
           type: "extra-rounded"
         },
         cornersDotOptions: {
-          color: "#545A5B",
-          type: "dot"
+          color: "#102E4A",
+          type: "square"
         },
         backgroundOptions: {
           color: "#FFFFFF"

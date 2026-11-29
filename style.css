@@ -1537,3 +1537,203 @@ html body *::after {
     right: calc(50% - 150px);
   }
 }
+
+
+/* ===== PAYMENT CARD — MATCH APPROVED PORTRAIT REFERENCE ===== */
+.checkout-section .payment-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  max-width: 648px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 648 / 939;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #FFFFFF url("payment-card-bg.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+  text-align: center;
+}
+
+.payment-card-wordmark {
+  position: absolute;
+  top: 4.1%;
+  left: 5.1%;
+  z-index: 5;
+  margin: 0;
+  color: #FFFFFF;
+  font-family: 'Gilroy-Bold', sans-serif;
+  font-size: clamp(29px, 8.7vw, 57px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.payment-card .save-qr-btn {
+  position: absolute;
+  top: 4.2%;
+  right: 7.2%;
+  z-index: 8;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 7px;
+  color: #FFFFFF;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.payment-card-astronaut {
+  position: absolute;
+  top: 11.5%;
+  right: 17.5%;
+  z-index: 6;
+  display: block;
+  width: 25%;
+  height: 19.5%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.payment-card .qr-card {
+  position: absolute;
+  top: 29.2%;
+  left: 16%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 1.5%;
+  border: 0;
+  border-radius: 0;
+  background: #FFFFFF;
+}
+
+.payment-card .qr-box {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.payment-card .qr-box canvas,
+.payment-card .qr-box svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.payment-card .merchant-block {
+  position: absolute;
+  top: 78.2%;
+  left: 5%;
+  z-index: 5;
+  width: 90%;
+  margin: 0;
+}
+
+.payment-card .merchant-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.payment-card .merchant-name {
+  color: #080808;
+  font-size: clamp(16px, 4.9vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.payment-card .verified-icon { display: none; }
+
+.payment-card .upi-handle-row {
+  position: absolute;
+  top: 84.1%;
+  left: 22%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 56%;
+  min-height: 0;
+  margin: 0;
+  padding: 1.25% 2.8%;
+  background: #202020;
+  border: 0;
+  border-radius: 0;
+}
+
+.payment-card .upi-handle {
+  min-width: 0;
+  color: #FFFFFF;
+  font-size: clamp(9px, 1.75vw, 12px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.payment-card .copy-upi-btn {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 2px;
+  color: #FFFFFF;
+  border: 0;
+  background: transparent;
+}
+
+.payment-card #copyUpiLabel { display: none; }
+
+.payment-card .network-badges {
+  position: absolute;
+  top: 92.5%;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.payment-card .badge-img {
+  display: block;
+  width: auto;
+  max-width: 19%;
+  height: clamp(18px, 4.2vw, 28px);
+  object-fit: contain;
+}
+
+@media (min-width: 600px) {
+  .checkout-section .payment-card {
+    width: min(100%, 648px);
+  }
+
+  .payment-card-wordmark { font-size: 57px; }
+  .payment-card .merchant-name { font-size: 32px; }
+  .payment-card .upi-handle { font-size: 12px; }
+  .payment-card .badge-img { height: 28px; }
+}
