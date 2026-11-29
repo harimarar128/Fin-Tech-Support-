@@ -1972,3 +1972,65 @@ body.admin-mode .invoice-header-title { display: none; }
   width: 24px;
   height: 24px;
 }
+
+/* ===== PAYMENT CARD — FINAL MERCHANT / UPI ALIGNMENT ===== */
+.payment-card .merchant-block {
+  top: 78%;
+  left: 5%;
+  width: 90%;
+  text-align: center;
+}
+
+.payment-card .merchant-title-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.payment-card .merchant-name {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(15px, 4.2vw, 27px);
+  line-height: 1.2;
+}
+
+.payment-card .upi-handle-row {
+  top: 84.2%;
+  left: 10%;
+  width: 80%;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  gap: 8px;
+  justify-content: center;
+}
+
+.payment-card .upi-handle {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: normal;
+  text-align: center;
+  font-size: clamp(9px, 2.15vw, 12px);
+  line-height: 1.2;
+}
+
+.payment-card .copy-upi-btn {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+}
+
+@media (min-width: 600px) {
+  .payment-card .merchant-name { font-size: 27px; }
+  .payment-card .upi-handle { font-size: 12px; }
+}
