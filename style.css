@@ -2192,3 +2192,22 @@ h1.invoice-header-title::after {
   border: 0 !important;
   background: var(--c-silver) !important;
 }
+
+/* Reduce the footer visual stage by 20% while preserving its composition. */
+.footer-visual-stage {
+  min-height: 96px;
+}
+
+.footer-astro-img {
+  height: 80px;
+}
+
+.footer-moon-bg {
+  height: 96px;
+}
+
+@media (min-width: 768px) {
+  .footer-visual-stage { min-height: 104px; }
+  .footer-astro-img { height: 89.6px; }
+  .footer-moon-bg { height: 104px; }
+}
