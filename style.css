@@ -773,7 +773,7 @@ body {
   position: relative;
   max-width: 420px;
   margin: 0 auto;
-  padding: 14px 22px 0;
+  padding: 10px 22px 0;
   z-index: 2;
 }
 
@@ -781,7 +781,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .footer-left-info {
@@ -825,30 +825,30 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  min-height: 158px;
+  min-height: 136px;
   padding-bottom: 4px;
 }
 
 .footer-giant-wordmark {
   font-family: 'Gilroy-Bold', sans-serif;
-  font-size: clamp(94px, 25vw, 112px);
+  font-size: clamp(82px, 22vw, 96px);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.78;
   color: var(--c-ink);
   user-select: none;
   pointer-events: none;
-  margin-left: -34px;
-  margin-bottom: -4px;
+  margin-left: -28px;
+  margin-bottom: -2px;
   position: relative;
   z-index: 3;
 }
 
 .footer-astro-img {
   position: absolute;
-  right: 22px;
+  right: 8px;
   bottom: 8px;
-  height: 142px;
+  height: 112px;
   width: auto;
   object-fit: contain;
   pointer-events: none;
@@ -860,7 +860,7 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 154px;
+  height: 136px;
   object-fit: cover;
   object-position: center bottom;
   z-index: 1;
@@ -873,19 +873,23 @@ body {
     max-width: 420px;
   }
 
+  .footer-visual-stage {
+    min-height: 144px;
+  }
+
   .footer-giant-wordmark {
-    font-size: 118px;
-    margin-left: -42px;
+    font-size: 100px;
+    margin-left: -32px;
   }
 
   .footer-astro-img {
-    height: 158px;
-    right: 48px;
+    height: 124px;
+    right: 12px;
     bottom: 10px;
   }
 
   .footer-moon-bg {
-    height: 174px;
+    height: 148px;
   }
 }
 
