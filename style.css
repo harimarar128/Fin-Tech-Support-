@@ -82,9 +82,18 @@ body {
 /* ===== SECTION 1: BRAND HEADER ===== */
 .brand-header-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   margin-bottom: 24px;
+}
+
+.brand-header {
+  align-self: flex-end;
+}
+
+.invoice-header-title {
+  align-self: flex-start;
+  margin-top: 76px;
 }
 
 .brand-header {
