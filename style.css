@@ -2218,3 +2218,8 @@ h1.invoice-header-title::after {
   height: 3px !important;
   min-height: 3px !important;
 }
+
+/* Match the heavier thank-you title weight in the approved reference. */
+.support-note-title {
+  font-weight: 800;
+}
