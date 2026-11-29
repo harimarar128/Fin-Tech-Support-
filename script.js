@@ -27,7 +27,9 @@
     ],
     discountType: "none", // "none" | "flat" | "percent"
     discountValue: 0,
-    showNote: true
+    showNote: true,
+    disclaimerText: "This invoice is issued electronically by Fin Tech Support LLP. Please verify the invoice details and payment amount before completing the transaction. Payments once made are subject to the agreed terms and conditions.",
+    showDisclaimer: true
   };
 
   let qrCodeInstance = null;
@@ -52,6 +54,8 @@
     cfgDiscountValue: document.getElementById("cfgDiscountValue"),
     discountValueWrap: document.getElementById("discountValueWrap"),
     cfgShowNote: document.getElementById("cfgShowNote"),
+    cfgShowDisclaimer: document.getElementById("cfgShowDisclaimer"),
+    cfgDisclaimerText: document.getElementById("cfgDisclaimerText"),
     copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
     shareWhatsappBtn: document.getElementById("shareWhatsappBtn"),
 
@@ -75,6 +79,8 @@
     copyUpiLabel: document.getElementById("copyUpiLabel"),
     payUpiBtn: document.getElementById("payUpiBtn"),
     supportNoteBlock: document.getElementById("supportNoteBlock"),
+    invoiceDisclaimerBlock: document.getElementById("invoiceDisclaimerBlock"),
+    displayDisclaimerText: document.getElementById("displayDisclaimerText"),
 
     // Passcode modal
     passkeyModal: document.getElementById("passkeyModal"),
@@ -161,6 +167,12 @@
     if (params.has("note")) {
       state.showNote = params.get("note") !== "0";
     }
+    if (params.has("disclaimer")) {
+      state.disclaimerText = params.get("disclaimer");
+    }
+    if (params.has("showDisclaimer")) {
+      state.showDisclaimer = params.get("showDisclaimer") !== "0";
+    }
 
     // Dynamic items JSON format: ?items=[["Name","Desc",300],...]
     if (params.has("items")) {
@@ -215,6 +227,8 @@
       JSON.stringify(state.items.map((i) => [i.name, i.desc, round2(i.amount)]))
     );
     params.set("note", state.showNote ? "1" : "0");
+    params.set("disclaimer", state.disclaimerText);
+    params.set("showDisclaimer", state.showDisclaimer ? "1" : "0");
 
     if (state.discountType !== "none" && state.discountValue > 0) {
       params.set("dtype", state.discountType);
@@ -281,6 +295,14 @@
       el.supportNoteBlock.classList.remove("hidden");
     } else {
       el.supportNoteBlock.classList.add("hidden");
+    }
+
+    // Invoice Disclaimer
+    el.displayDisclaimerText.textContent = state.disclaimerText;
+    if (state.showDisclaimer && state.disclaimerText.trim()) {
+      el.invoiceDisclaimerBlock.classList.remove("hidden");
+    } else {
+      el.invoiceDisclaimerBlock.classList.add("hidden");
     }
 
     // Direct UPI intent link
@@ -375,6 +397,8 @@
     el.cfgDiscountType.value = state.discountType;
     el.cfgDiscountValue.value = state.discountValue;
     el.cfgShowNote.checked = state.showNote;
+    el.cfgShowDisclaimer.checked = state.showDisclaimer;
+    el.cfgDisclaimerText.value = state.disclaimerText;
 
     el.adminItemsList.innerHTML = "";
     state.items.forEach((item) => createAdminItemRow(item));
@@ -407,6 +431,8 @@
     state.discountValue =
       state.discountType === "none" ? 0 : Math.max(0, parseFloat(el.cfgDiscountValue.value) || 0);
     state.showNote = el.cfgShowNote.checked;
+    state.showDisclaimer = el.cfgShowDisclaimer.checked;
+    state.disclaimerText = el.cfgDisclaimerText.value.trim();
 
     renderInvoice();
     window.history.replaceState({}, "", buildShareableUrl());
