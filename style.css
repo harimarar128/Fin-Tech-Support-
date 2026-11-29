@@ -469,15 +469,15 @@ body {
   flex: 0 0 auto;
 }
 
-.items-table-head .section-title {
-  margin: 0;
-}
-
+.items-table-head .section-title,
 .items-rate-label {
+  margin: 0;
   color: var(--c-ink);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 
