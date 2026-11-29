@@ -451,6 +451,28 @@ body {
   color: var(--c-ink);
 }
 
+.items-table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--c-silver);
+}
+
+.items-table-head .section-title {
+  margin: 0;
+}
+
+.items-rate-label {
+  color: var(--c-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+
 .item-row {
   display: flex;
   justify-content: space-between;
