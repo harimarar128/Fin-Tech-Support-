@@ -113,6 +113,18 @@
             </div>
           </div>
 
+          <!-- Invoice Disclaimer -->
+          <div class="admin-disclaimer-block">
+            <label class="admin-checkbox-row" for="cfgShowDisclaimer">
+              <input type="checkbox" id="cfgShowDisclaimer" checked />
+              <span>Show disclaimer on invoice</span>
+            </label>
+            <div class="field full">
+              <label for="cfgDisclaimerText">Disclaimer Text</label>
+              <textarea id="cfgDisclaimerText" rows="4" placeholder="Enter invoice disclaimer"></textarea>
+            </div>
+          </div>
+
           <!-- Actions -->
           <div class="admin-actions">
             <button type="submit" class="btn-primary-sm" id="applySettingsBtn">Apply &amp; View Checkout</button>
@@ -179,6 +191,12 @@
               <span class="total-label">Total Payable</span>
               <span class="total-value" id="displayTotal">₹500.00</span>
             </div>
+          </div>
+
+          <!-- Invoice Disclaimer -->
+          <div class="invoice-disclaimer-block hidden" id="invoiceDisclaimerBlock">
+            <h2 class="invoice-disclaimer-title">Disclaimer</h2>
+            <p class="invoice-disclaimer-text" id="displayDisclaimerText"></p>
           </div>
 
           <!-- Invoice Disclaimer -->
