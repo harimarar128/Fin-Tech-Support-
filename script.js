@@ -664,7 +664,7 @@
     const shareUrl = buildShareableUrl();
     const { totalPayable } = calculateTotals();
     const greeting = state.buyerName ? `Hi ${state.buyerName}, ` : "Hi, ";
-    const message = `${greeting}here is your invoice (${state.orderId}) for ${formatINR(totalPayable)}:\n${shareUrl}`;
+    const message = "Hello, Keshu!";
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   });
 
