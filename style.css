@@ -2239,3 +2239,19 @@ h1.invoice-header-title::after {
 .trouble-link {
   font-size: 18px;
 }
+
+/* ===== FOOTER TYPOGRAPHY REFINEMENT ===== */
+.footer-address {
+  font-size: 16px;
+  letter-spacing: normal;
+}
+
+.trouble-link {
+  font-size: 18px;
+  color: #10707F;
+  letter-spacing: normal;
+}
+
+.footer-copyright-vertical {
+  letter-spacing: normal;
+}
