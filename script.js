@@ -3,8 +3,13 @@
 
   // ===== FIXED SYSTEM CONSTANTS =====
   const ADMIN_PASSCODE = "Udayip@2K26";
-  const MERCHANT_NAME = "M/s Fin Tech Support LLP.";
-  const MERCHANT_UPI_ID = "BHARATPE2L0U0P9U3U75646@unitype";
+  let appSettings = {
+    profile: { displayName: "Keshu", businessName: "Fin Tech Support LLP" },
+    payment: { upiId: "BHARATPE2L0U0P9U3U75646@unitype", qrLogo: "astronaut.png" },
+    contact: { selectedMethod: "whatsapp", methods: { whatsapp: { countryCode: "+91", number: "", enabled: true }, email: { address: "", enabled: false }, website: { domain: "", enabled: false } } },
+    appearance: { theme: "light" }
+  };
+  const SETTINGS_STORAGE_KEY = "fintechAppSettings";
   const GST_RATE = 0.18;
 
   // ===== AUTO CURRENT DATE (DD MMM YYYY) =====
@@ -38,6 +43,19 @@
   const el = {
     adminTrigger: document.getElementById("adminTrigger"),
     logoutAdminBtn: document.getElementById("logoutAdminBtn"),
+    toggleSettingsBtn: document.getElementById("toggleSettingsBtn"),
+    adminSettingsPanel: document.getElementById("adminSettingsPanel"),
+    cfgBusinessName: document.getElementById("cfgBusinessName"),
+    cfgUpiId: document.getElementById("cfgUpiId"),
+    cfgQrLogo: document.getElementById("cfgQrLogo"),
+    cfgDisplayName: document.getElementById("cfgDisplayName"),
+    cfgWhatsappCode: document.getElementById("cfgWhatsappCode"),
+    cfgWhatsappNumber: document.getElementById("cfgWhatsappNumber"),
+    cfgContactEmailValue: document.getElementById("cfgContactEmailValue"),
+    cfgContactWebsiteValue: document.getElementById("cfgContactWebsiteValue"),
+    cfgContactWhatsapp: document.getElementById("cfgContactWhatsapp"),
+    cfgContactEmail: document.getElementById("cfgContactEmail"),
+    cfgContactWebsite: document.getElementById("cfgContactWebsite"),
     adminSection: document.getElementById("adminSection"),
     checkoutSection: document.getElementById("checkoutSection"),
     siteFooter: document.getElementById("siteFooter"),
@@ -90,6 +108,37 @@
     passkeyInput: document.getElementById("passkeyInput"),
     passkeyError: document.getElementById("passkeyError")
   };
+
+  // ===== APPLICATION SETTINGS =====
+  async function loadAppSettings() {
+    try {
+      const response = await fetch("settings.json", { cache: "no-store" });
+      if (response.ok) appSettings = { ...appSettings, ...(await response.json()) };
+    } catch (error) {
+      console.warn("Could not load settings.json; using built-in defaults.", error);
+    }
+    try {
+      const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (saved) appSettings = { ...appSettings, ...JSON.parse(saved) };
+    } catch (error) {
+      console.warn("Saved settings could not be read.", error);
+    }
+    appSettings.profile ||= {};
+    appSettings.payment ||= {};
+    appSettings.contact ||= {};
+    appSettings.contact.methods ||= {};
+    appSettings.contact.methods.whatsapp ||= { countryCode: "+91", number: "", enabled: true };
+    appSettings.contact.methods.email ||= { address: "", enabled: false };
+    appSettings.contact.methods.website ||= { domain: "", enabled: false };
+  }
+
+  function saveAppSettings() {
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(appSettings));
+    } catch (error) {
+      alert("Unable to save settings in this browser.");
+    }
+  }
 
   // ===== HELPERS =====
   function formatINR(value) {
@@ -298,6 +347,10 @@
     }
 
     // Invoice Disclaimer
+    const merchantNameNode = document.querySelector(".payment-card .merchant-name");
+    const upiHandleNode = document.querySelector(".payment-card .upi-handle");
+    if (merchantNameNode) merchantNameNode.textContent = appSettings.profile.businessName || "Fin Tech Support LLP";
+    if (upiHandleNode) upiHandleNode.textContent = appSettings.payment.upiId || "";
     el.displayDisclaimerText.textContent = state.disclaimerText;
     if (state.showDisclaimer && state.disclaimerText.trim()) {
       el.invoiceDisclaimerBlock.classList.remove("hidden");
@@ -308,8 +361,8 @@
     // Direct UPI intent link
     const cleanRef = state.orderId.replace(/[^a-zA-Z0-9_-]/g, "");
     const upiParams = new URLSearchParams({
-      pa: MERCHANT_UPI_ID,
-      pn: MERCHANT_NAME,
+      pa: appSettings.payment.upiId || "",
+      pn: appSettings.profile.businessName || "Fin Tech Support LLP",
       tr: cleanRef,
       tn: `Order ${state.orderId}`,
       am: totalPayable.toFixed(2),
@@ -326,7 +379,7 @@
         type: "canvas",
         data: upiUrl,
         margin: 4,
-        image: "astronaut.png",
+        image: appSettings.payment.qrLogo || "astronaut.png",
         qrOptions: {
           errorCorrectionLevel: "H"
         },
@@ -390,6 +443,18 @@
   }
 
   function populateAdminForm() {
+    el.cfgBusinessName.value = appSettings.profile.businessName || "";
+    el.cfgUpiId.value = appSettings.payment.upiId || "";
+    el.cfgQrLogo.value = appSettings.payment.qrLogo || "";
+    el.cfgDisplayName.value = (appSettings.profile.displayName || "Keshu").replace(/\\s*Ji!?$/i, "");
+    el.cfgWhatsappCode.value = appSettings.contact.methods.whatsapp.countryCode || "+91";
+    el.cfgWhatsappNumber.value = appSettings.contact.methods.whatsapp.number || "";
+    el.cfgContactEmailValue.value = appSettings.contact.methods.email.address || "";
+    el.cfgContactWebsiteValue.value = appSettings.contact.methods.website.domain || "";
+    const selected = appSettings.contact.selectedMethod || "whatsapp";
+    el.cfgContactWhatsapp.checked = selected === "whatsapp";
+    el.cfgContactEmail.checked = selected === "email";
+    el.cfgContactWebsite.checked = selected === "website";
     el.cfgOrderId.value = state.orderId;
     el.cfgDate.value = state.date;
     el.cfgBuyerName.value = state.buyerName;
@@ -419,6 +484,17 @@
   }
 
   function applyFormValuesToState() {
+    const selectedContact = document.querySelector('input[name="contactMethod"]:checked');
+    appSettings.profile.businessName = el.cfgBusinessName.value.trim() || "Fin Tech Support LLP";
+    appSettings.profile.displayName = el.cfgDisplayName.value.trim() || "Keshu";
+    appSettings.payment.upiId = el.cfgUpiId.value.trim();
+    appSettings.payment.qrLogo = el.cfgQrLogo.value.trim() || "astronaut.png";
+    appSettings.contact.selectedMethod = selectedContact ? selectedContact.value : "";
+    appSettings.contact.methods.whatsapp.countryCode = el.cfgWhatsappCode.value.trim();
+    appSettings.contact.methods.whatsapp.number = el.cfgWhatsappNumber.value.trim();
+    appSettings.contact.methods.email.address = el.cfgContactEmailValue.value.trim();
+    appSettings.contact.methods.website.domain = el.cfgContactWebsiteValue.value.trim();
+    saveAppSettings();
     const rawId = el.cfgOrderId.value.trim();
     if (rawId) {
       state.orderId = rawId.startsWith("#") ? rawId : `#${rawId}`;
@@ -445,6 +521,20 @@
   }
 
   el.cfgDiscountType.addEventListener("change", toggleDiscountField);
+  el.toggleSettingsBtn.addEventListener("click", () => {
+    const opening = el.adminSettingsPanel.classList.contains("hidden");
+    el.adminSettingsPanel.classList.toggle("hidden", !opening);
+    el.toggleSettingsBtn.setAttribute("aria-expanded", String(opening));
+    if (opening) el.adminSettingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  [el.cfgContactWhatsapp, el.cfgContactEmail, el.cfgContactWebsite].forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        [el.cfgContactWhatsapp, el.cfgContactEmail, el.cfgContactWebsite]
+          .filter((other) => other !== checkbox).forEach((other) => { other.checked = false; });
+      }
+    });
+  });
   el.addItemBtn.addEventListener("click", () => createAdminItemRow());
 
   // ===== SAVE QR & COPY UPI =====
@@ -517,8 +607,9 @@
   el.passkeyForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const entered = el.passkeyInput.value.trim();
+    const savedPasscode = localStorage.getItem("fintechAdminPasscode") || ADMIN_PASSCODE;
 
-    if (entered === ADMIN_PASSCODE) {
+    if (entered === savedPasscode) {
       closePasskeyModal();
       showAdminSection();
     } else {
@@ -564,7 +655,9 @@
   });
 
   // ===== INITIALIZE =====
-  loadFromQueryParams();
-  renderInvoice();
+  loadAppSettings().then(() => {
+    loadFromQueryParams();
+    renderInvoice();
+  });
 })();
     
