@@ -27,5 +27,9 @@
   },
   "appearance": {
     "theme": "light"
+  },
+  "invoiceDefaults": {
+    "showDisclaimer": true,
+    "disclaimerText": "This invoice is issued electronically by Fin Tech Support LLP. Please verify the invoice details and payment amount before completing the transaction. Payments once made are subject to the agreed terms and conditions."
   }
 }
