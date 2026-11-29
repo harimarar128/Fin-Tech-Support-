@@ -1885,3 +1885,68 @@ html body *::after {
   border-top: 0;
 }
 
+
+
+/* ===== ADMIN PANEL REFINEMENT ===== */
+body.admin-mode .invoice-header-title { display: none; }
+
+.admin-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.admin-toolbar .btn-outline-sm {
+  margin: 0;
+}
+
+.admin-section-heading {
+  margin: 0 0 18px;
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-settings-panel {
+  margin: 26px 0 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--c-silver);
+}
+
+.admin-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.admin-settings-group h3 {
+  margin: 0;
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-settings-hint {
+  margin: -5px 0 2px;
+  color: var(--c-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-contact-fields {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 10px;
+  margin: -4px 0 10px;
+}
+
+.admin-contact-fields .field { min-width: 0; }
+
+.admin-settings-group input:disabled {
+  color: var(--c-muted);
+  background: #F5F5F5;
+}
