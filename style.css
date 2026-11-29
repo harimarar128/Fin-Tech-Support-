@@ -2174,3 +2174,12 @@ body.admin-mode .invoice-header-title { display: none; }
   .footer-astro-img { height: 112px; }
   .footer-moon-bg { height: 130px; }
 }
+
+/* ===== MATCH UNDERLINE WEIGHT ON INVOICE AND THANK-YOU TITLES ===== */
+.invoice-header-title::after {
+  height: 3px;
+}
+
+.support-note-rule {
+  height: 3px;
+}
