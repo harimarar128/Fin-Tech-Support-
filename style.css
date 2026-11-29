@@ -2330,3 +2330,25 @@ h1.invoice-header-title::after {
   color: #898A8C !important;
   letter-spacing: -0.02em !important;
 }
+
+/* ===== GILROY WORDMARK SPACING CORRECTION =====
+   Gilroy Bold has tight native proportions; avoid aggressive negative tracking.
+   Keep the payment-card wordmark's existing size and placement.
+*/
+.footer-giant-wordmark {
+  letter-spacing: 0 !important;
+  margin-left: 0 !important;
+  font-size: clamp(68px, 20vw, 84px) !important;
+  line-height: 0.9 !important;
+  white-space: nowrap;
+}
+
+.payment-card-wordmark {
+  letter-spacing: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .footer-giant-wordmark {
+    font-size: 90px !important;
+  }
+}
