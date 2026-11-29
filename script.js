@@ -184,6 +184,7 @@
     el.logoutAdminBtn.classList.add("hidden");
     el.checkoutSection.classList.remove("hidden");
     el.siteFooter.classList.remove("hidden");
+    document.body.classList.remove("admin-mode");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -193,6 +194,9 @@
     el.siteFooter.classList.add("hidden");
     el.adminSection.classList.remove("hidden");
     el.logoutAdminBtn.classList.remove("hidden");
+    document.body.classList.add("admin-mode");
+    el.adminSettingsPanel.classList.add("hidden");
+    el.toggleSettingsBtn.setAttribute("aria-expanded", "false");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
