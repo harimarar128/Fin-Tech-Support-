@@ -8,6 +8,8 @@
   --c-verified: #16A34A;
 
   --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
 *,
@@ -22,7 +24,7 @@ body {
   padding: 0;
   background-color: var(--c-white);
   color: var(--c-ink);
-  font-family: var(--font-sf);
+  font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1785,4 +1787,20 @@ html body *::after {
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+
+/* ===== TYPOGRAPHY SYSTEM — PLUS JAKARTA SANS + INTER ===== */
+/* Display headings use Plus Jakarta Sans; all interface and invoice copy use Inter. */
+.admin-welcome-name,
+.section-title,
+.invoice-disclaimer-title,
+.support-note-title,
+.auth-greeting {
+  font-family: var(--font-heading);
+}
+
+.footer-giant-wordmark,
+.payment-card-wordmark {
+  font-family: 'Gilroy-Bold', sans-serif;
 }
