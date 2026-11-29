@@ -1950,3 +1950,25 @@ body.admin-mode .invoice-header-title { display: none; }
   color: var(--c-muted);
   background: #F5F5F5;
 }
+
+/* ===== PAYMENT CARD — KEEP UPI DETAILS ON ONE LINE ===== */
+.payment-card .upi-handle-row {
+  min-height: 38px;
+  box-sizing: border-box;
+  gap: 7px;
+}
+
+.payment-card .upi-handle {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  line-height: 1.2;
+}
+
+.payment-card .copy-upi-btn {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
