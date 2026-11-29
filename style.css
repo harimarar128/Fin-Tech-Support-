@@ -2183,3 +2183,12 @@ body.admin-mode .invoice-header-title { display: none; }
 .support-note-rule {
   height: 3px;
 }
+
+/* Force the Invoice underline to render at the same visible weight as the Thank You rule. */
+h1.invoice-header-title::after {
+  display: block !important;
+  height: 3px !important;
+  min-height: 3px !important;
+  border: 0 !important;
+  background: var(--c-silver) !important;
+}
