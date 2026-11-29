@@ -2223,3 +2223,19 @@ h1.invoice-header-title::after {
 .support-note-title {
   font-weight: 800;
 }
+
+/* ===== FOOTER DETAILS + CLEAR MESSAGE / FOOTER DIVIDER ===== */
+.support-note-block {
+  position: relative;
+  padding-bottom: 22px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #D6D6D6;
+}
+
+.footer-address {
+  font-size: 20px;
+}
+
+.trouble-link {
+  font-size: 18px;
+}
