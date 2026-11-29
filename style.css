@@ -2211,3 +2211,10 @@ h1.invoice-header-title::after {
   .footer-astro-img { height: 89.6px; }
   .footer-moon-bg { height: 104px; }
 }
+
+/* Invoice underline: preserve its 54px length and 3px weight; switch only to black. */
+h1.invoice-header-title::after {
+  background: #000000 !important;
+  height: 3px !important;
+  min-height: 3px !important;
+}
