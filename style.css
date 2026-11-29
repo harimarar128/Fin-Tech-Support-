@@ -84,7 +84,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .brand-header {
@@ -93,7 +93,7 @@ body {
 
 .invoice-header-title {
   align-self: flex-start;
-  margin-top: 76px;
+  margin-top: 48px;
 }
 
 .brand-header {
@@ -386,7 +386,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .meta-col {
@@ -440,7 +440,7 @@ body {
 
 /* Items */
 .items-section {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .section-title {
@@ -1051,7 +1051,7 @@ body {
 }
 
 .invoice-section {
-  padding-bottom: 24px;
+  padding-bottom: 16px;
 }
 
 .summary-card {
@@ -1069,6 +1069,7 @@ body {
 .payment-section {
   display: block;
   margin: 0;
+  padding-top: 16px;
   text-align: center;
 }
 
@@ -1798,13 +1799,13 @@ html body *::after {
 }
 
 .invoice-disclaimer-block {
-  margin-top: 24px;
-  padding: 0 0 24px;
+  margin-top: 18px;
+  padding: 0 0 12px;
   text-align: left;
 }
 
 .invoice-disclaimer-title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--c-ink);
   font-size: 21px;
   font-weight: 700;
