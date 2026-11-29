@@ -1869,3 +1869,15 @@ html body *::after {
 .payment-card-wordmark {
   font-family: 'Gilroy-Bold', sans-serif;
 }
+
+/* Remove legacy section separators from the redesigned mobile invoice. */
+.checkout-section #checkoutItemsList .item-row:last-child {
+  border-bottom: 0;
+}
+
+.checkout-section .payment-section,
+.checkout-section .action-section,
+.checkout-section .support-note-block {
+  border-top: 0;
+}
+
