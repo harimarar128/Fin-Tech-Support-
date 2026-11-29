@@ -453,11 +453,20 @@ body {
 
 .items-table-head {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: baseline;
+  width: 100%;
   padding-bottom: 8px;
   margin-bottom: 0;
   border-bottom: 1px solid var(--c-silver);
+}
+
+.items-table-head > .section-title,
+.items-table-head > .items-rate-label {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .items-table-head .section-title {
