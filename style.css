@@ -2313,3 +2313,20 @@ h1.invoice-header-title::after {
   max-width: 100%;
   object-fit: contain;
 }
+
+/* Mobile emphasis: slightly larger thank-you typography; quieter footer address. */
+.support-note-title {
+  font-size: 38px !important;
+  font-weight: 800 !important;
+}
+
+.support-note-body {
+  font-size: 17.5px !important;
+  line-height: 1.48 !important;
+}
+
+.footer-address {
+  font-size: 14px !important;
+  color: #898A8C !important;
+  letter-spacing: -0.02em !important;
+}
