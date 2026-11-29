@@ -55,6 +55,30 @@ body {
   padding: 24px 22px 10px;
 }
 
+/* Invoice title sits on the left; the existing logo remains right-aligned. */
+.invoice-header-title {
+  position: relative;
+  margin: 0;
+  color: var(--c-ink);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.invoice-header-title::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin-top: 7px;
+  background: var(--c-border);
+}
+
+.brand-header {
+  margin-left: auto;
+}
+
 /* ===== SECTION 1: BRAND HEADER ===== */
 .brand-header-bar {
   display: flex;
