@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "displayName": "Keshu",
+    "businessName": "Fin Tech Support LLP"
+  },
+  "payment": {
+    "upiId": "BHARATPE2L0U0P9U3U75646@unitype",
+    "qrLogo": "astronaut.png"
+  },
+  "contact": {
+    "selectedMethod": "whatsapp",
+    "methods": {
+      "whatsapp": {
+        "countryCode": "+91",
+        "number": "",
+        "enabled": true
+      },
+      "email": {
+        "address": "",
+        "enabled": false
+      },
+      "website": {
+        "domain": "",
+        "enabled": false
+      }
+    }
+  },
+  "appearance": {
+    "theme": "light"
+  }
+}
