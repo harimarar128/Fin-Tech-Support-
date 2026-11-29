@@ -35,7 +35,6 @@
         </div>
 
         <h1 class="invoice-header-title">Invoice</h1>
-        <button type="button" class="btn-logout hidden" id="logoutAdminBtn">Logout</button>
       </header>
 
       <!-- =====================================================
@@ -51,7 +50,13 @@
           <h1 class="admin-welcome-name">Keshu Ji !</h1>
         </div>
 
+        <div class="admin-toolbar">
+          <button type="button" class="btn-outline-sm" id="toggleSettingsBtn" aria-expanded="false">Settings</button>
+          <button type="button" class="btn-outline-sm" id="logoutAdminBtn">Logout</button>
+        </div>
+
         <form id="adminForm" class="admin-form" novalidate>
+          <h2 class="admin-section-heading">Invoice Details</h2>
           <!-- Invoice Meta -->
           <div class="admin-grid">
             <div class="field">
@@ -117,17 +122,34 @@
             </div>
           </div>
 
-          <!-- Invoice Disclaimer -->
-          <div class="admin-disclaimer-block">
-            <label class="admin-checkbox-row" for="cfgShowDisclaimer">
-              <input type="checkbox" id="cfgShowDisclaimer" checked />
-              <span>Show disclaimer on invoice</span>
-            </label>
-            <div class="field full">
-              <label for="cfgDisclaimerText">Disclaimer Text</label>
-              <textarea id="cfgDisclaimerText" rows="4" placeholder="Enter invoice disclaimer"></textarea>
+
+          <section class="admin-settings-panel hidden" id="adminSettingsPanel" aria-label="Settings">
+            <h2 class="admin-section-heading">Settings</h2>
+            <div class="admin-settings-group">
+              <h3>Payment Card</h3>
+              <div class="field full"><label for="cfgBusinessName">Business Name</label><input type="text" id="cfgBusinessName" placeholder="Fin Tech Support LLP" /></div>
+              <div class="field full"><label for="cfgUpiId">UPI ID</label><input type="text" id="cfgUpiId" placeholder="name@bank" /></div>
+              <div class="field full"><label for="cfgQrLogo">QR Code Logo URL</label><input type="url" id="cfgQrLogo" placeholder="https://..." /></div>
+              <div class="field full"><label for="cfgDisplayName">Display Name</label><input type="text" id="cfgDisplayName" placeholder="Keshu" /></div>
             </div>
-          </div>
+            <div class="admin-settings-group">
+              <h3>Having trouble?</h3>
+              <p class="admin-settings-hint">Choose one contact action for the checkout page.</p>
+              <label class="admin-checkbox-row"><input type="checkbox" name="contactMethod" value="whatsapp" id="cfgContactWhatsapp" checked /><span>Say hello in WhatsApp</span></label>
+              <div class="admin-contact-fields"><div class="field"><label for="cfgWhatsappCode">Country Code</label><input type="text" id="cfgWhatsappCode" inputmode="numeric" value="+91" /></div><div class="field"><label for="cfgWhatsappNumber">10-digit Number</label><input type="tel" id="cfgWhatsappNumber" inputmode="numeric" maxlength="10" placeholder="9876543210" /></div></div>
+              <label class="admin-checkbox-row"><input type="checkbox" name="contactMethod" value="email" id="cfgContactEmail" /><span>Email</span></label>
+              <div class="field full"><label for="cfgContactEmailValue">Email Address</label><input type="email" id="cfgContactEmailValue" placeholder="hello@example.com" /></div>
+              <label class="admin-checkbox-row"><input type="checkbox" name="contactMethod" value="website" id="cfgContactWebsite" /><span>Website</span></label>
+              <div class="admin-contact-fields"><div class="field"><label>Prefix</label><input type="text" value="https://" disabled /></div><div class="field"><label for="cfgContactWebsiteValue">Domain</label><input type="text" id="cfgContactWebsiteValue" placeholder="example.com" /></div></div>
+            </div>
+            <div class="admin-settings-group">
+              <h3>Change Password</h3>
+              <div class="field full"><label for="cfgExistingPassword">Existing Password</label><input type="password" id="cfgExistingPassword" autocomplete="current-password" /></div>
+              <div class="field full"><label for="cfgNewPassword">New Password</label><input type="password" id="cfgNewPassword" autocomplete="new-password" /></div>
+              <div class="field full"><label for="cfgConfirmPassword">Confirm New Password</label><input type="password" id="cfgConfirmPassword" autocomplete="new-password" /></div>
+              <p class="admin-settings-hint">This static-site passcode is only a convenience gate, not secure authentication.</p>
+            </div>
+          </section>
 
           <!-- Actions -->
           <div class="admin-actions">
@@ -206,11 +228,6 @@
             <p class="invoice-disclaimer-text" id="displayDisclaimerText"></p>
           </div>
 
-          <!-- Invoice Disclaimer -->
-          <div class="invoice-disclaimer-block hidden" id="invoiceDisclaimerBlock">
-            <h2 class="invoice-disclaimer-title">Disclaimer</h2>
-            <p class="invoice-disclaimer-text" id="displayDisclaimerText"></p>
-          </div>
         </div>
 
         <!-- SECTION 3: PAYMENT -->
